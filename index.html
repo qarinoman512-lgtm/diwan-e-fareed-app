@@ -11,63 +11,111 @@
     body {
       font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", sans-serif;
       margin: 0;
-      padding: 16px;
-      background: #f5f3ee;
-      color: #1c1b18;
+      padding: 14px;
+      background: #0f1411;
+      color: #eef2ee;
       text-align: right;
     }
-    header { margin-bottom: 14px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #0f1411;
+      padding-bottom: 10px;
+    }
     h1 {
-      margin: 0 0 10px;
-      font-size: 22px;
-      line-height: 1.5;
-      text-align: right;
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #d7f3df;
     }
     #search {
       width: 100%;
       padding: 10px 14px;
-      font-size: 16px;
-      border: 1px solid #cfc9bc;
+      font-size: 15px;
+      border: 1px solid #2b3a30;
       border-radius: 10px;
-      background: #fff;
+      background: #17201a;
+      color: #fff;
       text-align: right;
       outline: none;
     }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e2ddd2;
+    .row-card {
+      background: #161f19;
+      border: 1px solid #253329;
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      text-align: right;
+      padding: 12px;
+      margin-bottom: 10px;
     }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      color: #2b4c3f;
-      line-height: 1.5;
-      text-align: right;
+    .row-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .card p {
-      margin: 0;
+    .badge {
+      flex: 0 0 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #2e7d32;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .title {
+      flex: 1;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #f4f7f4;
+    }
+    .num {
+      font-size: 13px;
+      color: #9bb3a3;
+      direction: ltr;
+    }
+    .kalam-text {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #243128;
       font-size: 17px;
-      line-height: 2;
+      line-height: 2.1;
       white-space: pre-line;
-      text-align: right;
+      text-align: center;
+      color: #e7ede8;
+      display: none;
+    }
+    .row-card.open .kalam-text {
+      display: block;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 10px;
+      border-top: 1px solid #243128;
+      padding-top: 8px;
+      gap: 8px;
+    }
+    button {
+      background: #1e2b22;
+      color: #e2ede5;
+      border: 1px solid #2f4235;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 14px;
+      cursor: pointer;
     }
     .status {
       text-align: center;
       padding: 24px 12px;
-      color: #555;
-      font-size: 16px;
+      color: #9bb3a3;
     }
   </style>
 </head>
 <body>
   <header>
     <h1>دیوانِ فرید — Noman</h1>
-    <input id="search" type="search" placeholder="کلام یا عنوان تلاش کریں..." />
+    <input id="search" type="search" placeholder="کلام، نمبر یا عنوان تلاش کریں..." />
   </header>
 
   <main id="list">
@@ -79,18 +127,65 @@
     const searchEl = document.getElementById('search');
     let allItems = [];
 
-    function renderCards(items) {
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderList(items) {
       if (!items.length) {
         listEl.innerHTML = '<div class="status">کوئی کلام نہیں ملا۔</div>';
         return;
       }
-      listEl.innerHTML = items.map(item => `
-        <article class="card">
-          <h3>${item.title || 'بے عنوان'}</h3>
-          <p>${item.text || ''}</p>
-        </article>
-      `).join('');
+      listEl.innerHTML = items.map((item, idx) => {
+        const title = item.title || 'بے عنوان';
+        const badge = item.badge || title.trim().charAt(0) || 'ک';
+        const num = item.number ? `#${item.number}` : `#${idx + 1}`;
+        const text = item.text || '';
+        return `
+          <article class="row-card" data-idx="${idx}">
+            <div class="row-top" onclick="toggleCard(this)">
+              <div class="badge">${escapeHtml(badge)}</div>
+              <div class="title">${escapeHtml(title)}</div>
+              <div class="num">${escapeHtml(num)}</div>
+            </div>
+            <div class="kalam-text">${escapeHtml(text)}</div>
+            <div class="actions">
+              <button type="button" onclick="copyKalam(${idx})">📋 کاپی</button>
+              <button type="button" onclick="shareKalam(${idx})">↗ شیئر</button>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
+
+    window.toggleCard = function(el) {
+      el.closest('.row-card').classList.toggle('open');
+    };
+
+    window.copyKalam = async function(idx) {
+      const item = allItems[idx];
+      if (!item) return;
+      const content = `${item.title || ''}\n\n${item.text || ''}`.trim();
+      try {
+        await navigator.clipboard.writeText(content);
+        alert('کلام کاپی ہو گیا۔');
+      } catch {
+        alert('کاپی نہیں ہو سکا۔');
+      }
+    };
+
+    window.shareKalam = async function(idx) {
+      const item = allItems[idx];
+      if (!item) return;
+      const content = `${item.title || ''}\n\n${item.text || ''}`.trim();
+      if (navigator.share) {
+        await navigator.share({ title: item.title || 'دیوانِ فرید', text: content });
+      } else {
+        copyKalam(idx);
+      }
+    };
 
     fetch('./data/kalam.json')
       .then(res => {
@@ -99,23 +194,24 @@
       })
       .then(data => {
         allItems = Array.isArray(data) ? data : [];
-        renderCards(allItems);
+        renderList(allItems);
       })
       .catch(() => {
-        listEl.innerHTML = '<div class="status">ڈیٹا لوڈ نہیں ہو سکا۔ براہِ مہربانی data/kalam.json چیک کریں۔</div>';
+        listEl.innerHTML = '<div class="status">data/kalam.json لوڈ نہیں ہو سکا۔</div>';
       });
 
     searchEl.addEventListener('input', () => {
       const q = searchEl.value.trim().toLowerCase();
       if (!q) {
-        renderCards(allItems);
+        renderList(allItems);
         return;
       }
       const filtered = allItems.filter(item =>
-        (item.title && item.title.toLowerCase().includes(q)) ||
-        (item.text && item.text.toLowerCase().includes(q))
+        String(item.title || '').toLowerCase().includes(q) ||
+        String(item.text || '').toLowerCase().includes(q) ||
+        String(item.number || '').toLowerCase().includes(q)
       );
-      renderCards(filtered);
+      renderList(filtered);
     });
   </script>
 </body>
