@@ -15,6 +15,8 @@
       --border: #d7e0da;
       --hit: #ffd54f;
       --reader-size: 23px;
+      --reader-bg: var(--surface);
+      --reader-color: var(--text);
     }
     body.dark {
       --bg: #0e1410;
@@ -41,7 +43,7 @@
       z-index: 40;
       background: linear-gradient(180deg, var(--green-dark), var(--green));
       color: #fff;
-      padding: 12px 14px 22px;
+      padding: 12px 14px 20px;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.18);
@@ -101,10 +103,12 @@
     .drawer-head {
       background: linear-gradient(180deg, var(--green-dark), var(--green));
       color: #fff;
-      padding: 26px 18px 20px;
+      padding: 24px 18px 20px;
       text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
     }
-    .drawer-dome { font-size: 38px; line-height: 1.2; }
+    .drawer-dome { font-size: 40px; line-height: 1.2; }
     .drawer-list { padding: 8px 0; flex: 1; overflow-y: auto; }
     .drawer-item {
       width: 100%;
@@ -120,10 +124,9 @@
       border-bottom: 1px solid var(--border);
       cursor: pointer;
     }
-    .drawer-item:hover { background: var(--bg); }
 
     /* Pages */
-    .page { display: none; padding: 14px; padding-bottom: 36px; }
+    .page { display: none; padding: 14px; padding-bottom: 40px; }
     .page.active { display: block; }
 
     /* Home Grid */
@@ -151,6 +154,35 @@
     .tile-icon { font-size: 28px; margin-bottom: 6px; }
     .tile-title { font-size: 17px; font-weight: bold; }
     .tile-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Inline Search Bar */
+    .inline-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .inline-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .clear-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
     /* Single-line Alphabet Strip */
     .alpha-strip {
@@ -269,11 +301,12 @@
 
     /* Reader Page */
     .reader-card {
-      background: var(--surface);
+      background: var(--reader-bg);
+      color: var(--reader-color);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px 16px;
-      min-height: 68vh;
+      min-height: 58vh;
     }
     .reader-title {
       font-size: 21px;
@@ -288,12 +321,29 @@
       font-size: var(--reader-size);
       line-height: 2.35;
       white-space: pre-line;
+      text-align: center;
+    }
+    .reader-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .action-card-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
     }
     .reader-nav {
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 10px;
     }
     .nav-btn {
       flex: 1;
@@ -311,10 +361,54 @@
       color: #fff;
       border-color: var(--green);
     }
-    .empty {
+
+    /* Settings Preview */
+    .settings-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .preview-box {
+      background: var(--reader-bg);
+      color: var(--reader-color);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
       text-align: center;
-      color: var(--muted);
-      padding: 40px 14px;
+      font-size: var(--reader-size);
+      line-height: 2.2;
+      margin: 10px 0;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--green); }
+    .color-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .empty { text-align: center; color: var(--muted); padding: 40px 14px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141c17;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 120;
+      display: none;
     }
   </style>
 </head>
@@ -345,7 +439,7 @@
 
   <!-- HOME PAGE -->
   <section class="page active" id="page-home">
-    <div class="section-heading">اقسامِ کلام</div>
+    <div class="section-heading">دیوانِ فرید</div>
     <div class="grid-cards">
       <div class="tile" onclick="openList('all')">
         <div class="tile-icon">📖</div>
@@ -355,12 +449,12 @@
       <div class="tile" onclick="openList('kafi')">
         <div class="tile-icon">🎶</div>
         <div class="tile-title">کافیاں</div>
-        <div class="tile-sub" id="subKafi">دیوانِ فرید</div>
+        <div class="tile-sub" id="subKafi">مکمل دیوان</div>
       </div>
-      <div class="tile" onclick="openList('dohra')">
-        <div class="tile-icon">✍️</div>
-        <div class="tile-title">دوہڑے</div>
-        <div class="tile-sub" id="subDohra">الگ سیکشن</div>
+      <div class="tile" onclick="openPage('search')">
+        <div class="tile-icon">🔍</div>
+        <div class="tile-title">تلاش</div>
+        <div class="tile-sub">لفظ یا نمبر سے تلاش</div>
       </div>
       <div class="tile" onclick="openFavs()">
         <div class="tile-icon">⭐</div>
@@ -372,10 +466,14 @@
 
   <!-- LIST PAGE -->
   <section class="page" id="page-list">
+    <div class="inline-search">
+      <span>🔍</span>
+      <input type="search" id="listSearchInput" placeholder="یہیں سے لفظ یا نمبر تلاش کریں..." oninput="renderList()" />
+      <button class="clear-btn" onclick="clearListSearch()">صاف</button>
+    </div>
     <div class="pills">
       <button class="pill active" data-type="all" onclick="setListType('all')">سب</button>
       <button class="pill" data-type="kafi" onclick="setListType('kafi')">کافیاں</button>
-      <button class="pill" data-type="dohra" onclick="setListType('dohra')">دوہڑے</button>
       <button class="pill" data-type="fav" onclick="setListType('fav')">محفوظ</button>
     </div>
     <div class="alpha-strip" id="alphaStrip"></div>
@@ -387,7 +485,7 @@
   <section class="page" id="page-search">
     <div class="search-box">
       <span>🔍</span>
-      <input type="search" id="searchInput" placeholder="لفظ، بیچ کا حصہ یا نمبر (مثلاً 5، 6، جنت)..." oninput="runSearch()" />
+      <input type="search" id="searchInput" placeholder="لفظ، بیچ کا حصہ یا نمبر (مثلاً 5، 6، ملاں)..." oninput="runSearch()" />
     </div>
     <div class="mode-switch">
       <label><input type="radio" name="smode" value="all" checked onchange="runSearch()" /> مکمل متن</label>
@@ -399,36 +497,51 @@
 
   <!-- READER PAGE -->
   <section class="page" id="page-reader">
+    <div class="inline-search">
+      <span>🔍</span>
+      <input type="search" id="readerSearchInput" placeholder="اسی کلام میں لفظ تلاش کریں..." oninput="applyReaderHighlight()" />
+      <button class="clear-btn" onclick="clearReaderSearch()">صاف</button>
+    </div>
     <div class="reader-card">
       <div class="reader-title" id="readerTitle"></div>
       <div class="reader-text" id="readerText"></div>
     </div>
+    <div class="reader-actions">
+      <button class="action-card-btn" id="readerFavBtn" onclick="toggleCurrentFav()">☆ محفوظ</button>
+      <button class="action-card-btn" onclick="copyCurrentKalam()">📋 کاپی</button>
+      <button class="action-card-btn" onclick="shareCurrentKalam()">📤 شیئر</button>
+    </div>
     <div class="reader-nav">
       <button class="nav-btn" onclick="stepReader(-1)">→ پچھلا</button>
-      <button class="nav-btn primary" id="readerFavBtn" onclick="toggleCurrentFav()">☆ محفوظ</button>
-      <button class="nav-btn" onclick="stepReader(1)">اگلا ←</button>
+      <button class="nav-btn primary" onclick="stepReader(1)">اگلا ←</button>
     </div>
   </section>
 
   <!-- SETTINGS PAGE -->
   <section class="page" id="page-settings">
+    <div class="settings-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>فونٹ سائز (لائیو نمونہ)</strong>
+        <span id="fontSizeLabel">23px</span>
+      </div>
+      <div class="preview-box" id="fontPreview">اج سانولڑے مُکلایا سر بار دُکھاں دا چایا!</div>
+      <div class="slider-row">
+        <button class="clear-btn" onclick="changeFont(-2)">A-</button>
+        <input type="range" id="fontSlider" min="16" max="38" value="23" oninput="setFontSize(this.value)" />
+        <button class="clear-btn" onclick="changeFont(2)">A+</button>
+      </div>
+      <div class="color-row">
+        <label>بیک گراؤنڈ <input type="color" id="bgColorPicker" value="#ffffff" onchange="updateReaderColors()" /></label>
+        <label>ٹیکسٹ رنگ <input type="color" id="textColorPicker" value="#18201b" onchange="updateReaderColors()" /></label>
+        <button class="clear-btn" onclick="resetReaderColors()">ری سیٹ</button>
+      </div>
+    </div>
+
     <div class="kalam-item" onclick="toggleTheme()">
       <div class="kalam-badge">🌓</div>
       <div class="kalam-main">
         <div class="kalam-title">ڈارک / لائٹ تھیم</div>
-        <div class="kalam-snippet">پڑھنے کا رنگ تبدیل کریں</div>
-      </div>
-    </div>
-    <div class="kalam-item" onclick="changeFont(-2)">
-      <div class="kalam-badge">A-</div>
-      <div class="kalam-main">
-        <div class="kalam-title">فونٹ چھوٹا کریں</div>
-      </div>
-    </div>
-    <div class="kalam-item" onclick="changeFont(2)">
-      <div class="kalam-badge">A+</div>
-      <div class="kalam-main">
-        <div class="kalam-title">فونٹ بڑا کریں</div>
+        <div class="kalam-snippet">پوری ایپ کا رنگ تبدیل کریں</div>
       </div>
     </div>
     <div class="kalam-item" onclick="loadData(true)">
@@ -440,37 +553,71 @@
     </div>
   </section>
 
+  <div class="toast" id="toast"></div>
+
   <script>
     const ALPHABET = ["سب","ا","آ","ب","پ","ت","ٹ","ث","ج","چ","ح","خ","د","ڈ","ذ","ر","ڑ","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ہ","ی","ے"];
     const FAV_KEY = "df_favs_v3";
-    let items = [];
-    let currentList = [];
-    let readerIndex = 0;
-    let listType = "all";
-    let listLetter = "سب";
+    const PREF_KEY = "df_prefs_v1";
+    let items = [], currentList = [], readerIndex = 0;
+    let listType = "all", listLetter = "سب";
     let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
-    let fontSize = 23;
+    let prefs = Object.assign({ fontSize: 23, readerBg: "", readerColor: "", dark: false }, JSON.parse(localStorage.getItem(PREF_KEY) || "{}"));
 
-    const norm = s => (s || "")
-      .replace(/[\u064B-\u065F\u0670]/g, "")
-      .replace(/[أإآ]/g, "ا")
-      .replace(/ۃ/g, "ہ")
-      .replace(/ئ/g, "ی")
-      .trim();
+    const norm = s => (s || "").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ۃ/g, "ہ").replace(/ئ/g, "ی").trim();
+    const esc = s => (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 
-    const esc = s => (s || "").replace(/[&<>"']/g, c => ({
-      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-    }[c]));
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(() => { t.style.display = "none"; }, 1800);
+    }
 
-    function detectKind(it) {
-      const t = String(it.type || "").toLowerCase();
-      const b = String(it.badge || "");
-      const title = String(it.title || "");
-      const text = String(it.text || it.original || "");
-      if (t.includes("dohra") || b.includes("د") || title.includes("دوہڑا")) return "dohra";
-      const lines = text.split(/\n+/).map(x => x.trim()).filter(Boolean);
-      if (lines.length > 0 && lines.length <= 2 && text.length < 150) return "dohra";
-      return "kafi";
+    function savePrefs() {
+      localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+    }
+
+    function applyPrefs() {
+      document.body.classList.toggle("dark", !!prefs.dark);
+      document.documentElement.style.setProperty("--reader-size", prefs.fontSize + "px");
+      document.getElementById("fontSlider").value = prefs.fontSize;
+      document.getElementById("fontSizeLabel").textContent = prefs.fontSize + "px";
+
+      const defaultBg = prefs.dark ? "#16201a" : "#ffffff";
+      const defaultColor = prefs.dark ? "#eef3ef" : "#18201b";
+      const bg = prefs.readerBg || defaultBg;
+      const color = prefs.readerColor || defaultColor;
+      document.documentElement.style.setProperty("--reader-bg", bg);
+      document.documentElement.style.setProperty("--reader-color", color);
+      document.getElementById("bgColorPicker").value = bg;
+      document.getElementById("textColorPicker").value = color;
+    }
+
+    function setFontSize(val) {
+      prefs.fontSize = Math.max(16, Math.min(38, Number(val) || 23));
+      applyPrefs();
+      savePrefs();
+    }
+
+    function changeFont(d) {
+      setFontSize(prefs.fontSize + d);
+    }
+
+    function updateReaderColors() {
+      prefs.readerBg = document.getElementById("bgColorPicker").value;
+      prefs.readerColor = document.getElementById("textColorPicker").value;
+      applyPrefs();
+      savePrefs();
+    }
+
+    function resetReaderColors() {
+      prefs.readerBg = "";
+      prefs.readerColor = "";
+      applyPrefs();
+      savePrefs();
+      showToast("رنگ ری سیٹ ہو گئے");
     }
 
     function toggleDrawer(open) {
@@ -482,13 +629,7 @@
       toggleDrawer(false);
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       document.getElementById("page-" + name).classList.add("active");
-      const titles = {
-        home: "دیوانِ فرید",
-        list: "فہرستِ کلام",
-        search: "تلاش",
-        reader: "مطالعہ",
-        settings: "سیٹنگز"
-      };
+      const titles = { home: "دیوانِ فرید", list: "فہرستِ کلام", search: "تلاش", reader: "مطالعہ", settings: "سیٹنگز" };
       document.getElementById("pageTitle").textContent = titles[name] || "دیوانِ فرید";
       const actionBtn = document.getElementById("topActionBtn");
       if (name === "home") {
@@ -509,9 +650,7 @@
       openPage("list");
     }
 
-    function openFavs() {
-      openList("fav");
-    }
+    function openFavs() { openList("fav"); }
 
     function setListType(type) {
       listType = type;
@@ -526,54 +665,54 @@
       ).join("");
     }
 
-    function setLetter(ch) {
-      listLetter = ch;
-      renderAlpha();
-      renderList();
+    function setLetter(ch) { listLetter = ch; renderAlpha(); renderList(); }
+    function clearListSearch() { document.getElementById("listSearchInput").value = ""; renderList(); }
+
+    function highlightText(raw, query) {
+      const safe = esc(raw || "");
+      const q = (query || "").replace(/^(کافی|کافیاں|نمبر)\s*/i, "").trim();
+      if (!q || /^\d+$/.test(q)) return safe;
+      const parts = q.split(/\s+/).filter(Boolean).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      if (!parts.length) return safe;
+      return safe.replace(new RegExp("(" + parts.join("|") + ")", "gi"), "<mark>$1</mark>");
     }
 
     function renderList() {
+      const q = (document.getElementById("listSearchInput").value || "").trim();
+      const numMatch = q.match(/^(?:کافی|کافیاں|نمبر)?\s*#?\s*(\d+)$/i);
+      const qn = norm(q.replace(/^(کافی|کافیاں)\s*/i, ""));
+
       currentList = items.filter(it => {
-        const kind = detectKind(it);
-        if (listType === "kafi" && kind !== "kafi") return false;
-        if (listType === "dohra" && kind !== "dohra") return false;
         if (listType === "fav" && !favs.has(String(it.number))) return false;
         if (listLetter !== "سب") {
           const first = norm(it.title || it.text || it.original || "");
           if (!first.startsWith(norm(listLetter))) return false;
         }
+        if (q) {
+          const num = String(it.number || "").trim();
+          if (numMatch) return num === numMatch[1];
+          const hay = norm((it.title || "") + " " + (it.text || it.original || "") + " " + num);
+          if (!hay.includes(qn)) return false;
+        }
         return true;
       });
 
-      document.getElementById("listMeta").textContent = `کل نتائج: ${currentList.length}`;
+      document.getElementById("listMeta").textContent = `کل کلام: ${currentList.length}`;
       const box = document.getElementById("listContainer");
-      if (!currentList.length) {
-        box.innerHTML = '<div class="empty">اس حصے میں کوئی کلام موجود نہیں۔</div>';
-        return;
-      }
+      if (!currentList.length) { box.innerHTML = '<div class="empty">کوئی کلام نہیں ملا۔</div>'; return; }
 
       box.innerHTML = currentList.slice(0, 150).map((it, idx) => {
-        const kind = detectKind(it);
         const text = (it.text || it.original || "").replace(/\s+/g, " ").trim();
         return `
-          <div class="kalam-item" onclick="openReader(${idx})">
-            <div class="kalam-badge">${kind === "dohra" ? "د" : "ک"}</div>
+          <div class="kalam-item" onclick="openReader(${idx}, '${esc(q)}')">
+            <div class="kalam-badge">ک</div>
             <div class="kalam-main">
-              <div class="kalam-title">${esc(it.title || ("کلام " + it.number))}</div>
-              <div class="kalam-snippet">${esc(text.slice(0, 75))}${text.length > 75 ? "..." : ""}</div>
+              <div class="kalam-title">${highlightText(it.title || ("کلام " + it.number), q)}</div>
+              <div class="kalam-snippet">${highlightText(text.slice(0, 85), q)}</div>
             </div>
             <div class="kalam-num">#${esc(String(it.number || idx + 1))}</div>
           </div>`;
       }).join("");
-    }
-
-    function highlightText(raw, query) {
-      const safe = esc(raw || "");
-      const q = (query || "").replace(/^(کافی|کافیاں|دوہڑا|دوہڑے|نمبر)\s*/i, "").trim();
-      if (!q || /^\d+$/.test(q)) return safe;
-      const parts = q.split(/\s+/).filter(Boolean).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-      if (!parts.length) return safe;
-      return safe.replace(new RegExp("(" + parts.join("|") + ")", "gi"), "<mark>$1</mark>");
     }
 
     function runSearch() {
@@ -582,14 +721,10 @@
       const box = document.getElementById("searchResults");
       const meta = document.getElementById("searchMeta");
 
-      if (!q) {
-        meta.textContent = "";
-        box.innerHTML = '<div class="empty">لفظ یا نمبر لکھیں (مثلاً 5، 6، جنت، ملاں)۔</div>';
-        return;
-      }
+      if (!q) { meta.textContent = ""; box.innerHTML = '<div class="empty">لفظ یا نمبر لکھیں (مثلاً 5، 6، ملاں)۔</div>'; return; }
 
-      const numMatch = q.match(/^(?:کافی|کافیاں|دوہڑا|دوہڑے|نمبر)?\s*#?\s*(\d+)$/i);
-      const qn = norm(q.replace(/^(کافی|کافیاں|دوہڑا|دوہڑے)\s*/i, ""));
+      const numMatch = q.match(/^(?:کافی|کافیاں|نمبر)?\s*#?\s*(\d+)$/i);
+      const qn = norm(q.replace(/^(کافی|کافیاں)\s*/i, ""));
 
       currentList = items.filter(it => {
         const num = String(it.number || "").trim();
@@ -600,18 +735,15 @@
         return (title + " " + body + " " + num).includes(qn);
       });
 
-      meta.textContent = `ملنے والے نتائج: ${currentList.length}`;
-      if (!currentList.length) {
-        box.innerHTML = '<div class="empty">کوئی کلام نہیں ملا۔</div>';
-        return;
-      }
+      meta.textContent = `نتائج: ${currentList.length}`;
+      if (!currentList.length) { box.innerHTML = '<div class="empty">کوئی کلام نہیں ملا۔</div>'; return; }
 
       box.innerHTML = currentList.slice(0, 100).map((it, idx) => {
         const body = it.text || it.original || "";
         const line = body.split(/\n+/).find(l => norm(l).includes(qn)) || body.slice(0, 90);
         return `
           <div class="kalam-item" onclick="openReader(${idx}, '${esc(q)}')">
-            <div class="kalam-badge">${detectKind(it) === "dohra" ? "د" : "ک"}</div>
+            <div class="kalam-badge">ک</div>
             <div class="kalam-main">
               <div class="kalam-title">${highlightText(it.title || ("کلام " + it.number), q)}</div>
               <div class="kalam-snippet">${highlightText(line, q)}</div>
@@ -625,68 +757,84 @@
       readerIndex = idx;
       const it = currentList[readerIndex];
       if (!it) return;
+      document.getElementById("readerSearchInput").value = q;
       document.getElementById("readerTitle").textContent = `${it.title || "کلام"} (#${it.number || ""})`;
-      const body = it.text || it.original || "";
-      document.getElementById("readerText").innerHTML = q ? highlightText(body, q) : esc(body);
+      applyReaderHighlight();
       updateFavBtn();
       openPage("reader");
     }
 
+    function applyReaderHighlight() {
+      const it = currentList[readerIndex];
+      if (!it) return;
+      const q = document.getElementById("readerSearchInput").value || "";
+      const body = it.text || it.original || "";
+      document.getElementById("readerText").innerHTML = q ? highlightText(body, q) : esc(body);
+    }
+
+    function clearReaderSearch() { document.getElementById("readerSearchInput").value = ""; applyReaderHighlight(); }
+
     function stepReader(delta) {
       const next = readerIndex + delta;
-      if (next >= 0 && next < currentList.length) {
-        const q = document.getElementById("page-search").classList.contains("active")
-          ? document.getElementById("searchInput").value : "";
-        openReader(next, q);
-      }
+      if (next >= 0 && next < currentList.length) openReader(next, document.getElementById("readerSearchInput").value || "");
     }
 
     function toggleCurrentFav() {
       const it = currentList[readerIndex];
       if (!it) return;
       const num = String(it.number || "");
-      if (favs.has(num)) favs.delete(num);
-      else favs.add(num);
+      if (favs.has(num)) favs.delete(num); else favs.add(num);
       localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
       updateCounts();
       updateFavBtn();
+      showToast(favs.has(num) ? "محفوظ ہو گیا" : "محفوظ سے ہٹا دیا گیا");
     }
 
     function updateFavBtn() {
       const it = currentList[readerIndex];
       const active = it && favs.has(String(it.number || ""));
-      document.getElementById("readerFavBtn").textContent = active ? "★ محفوظ ہے" : "☆ محفوظ";
+      document.getElementById("readerFavBtn").textContent = active ? "★ محفوظ" : "☆ محفوظ";
     }
 
-    function toggleTheme() { document.body.classList.toggle("dark"); }
-    function changeFont(d) {
-      fontSize = Math.max(16, Math.min(36, fontSize + d));
-      document.documentElement.style.setProperty("--reader-size", fontSize + "px");
+    function getCurrentShareText() {
+      const it = currentList[readerIndex];
+      if (!it) return "";
+      return `${it.title || "کلام"} (#${it.number || ""})\n\n${it.text || it.original || ""}`;
     }
-    function shareApp() {
-      if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: "دیوانِ فرید ایپ" }).catch(() => {});
+
+    function copyCurrentKalam() {
+      const txt = getCurrentShareText();
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => showToast("کاپی ہو گیا")).catch(() => showToast("کاپی نہیں ہو سکا"));
     }
+
+    function shareCurrentKalam() {
+      const txt = getCurrentShareText();
+      if (!txt) return;
+      if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: txt }).catch(() => {});
+      else copyCurrentKalam();
+    }
+
+    function toggleTheme() { prefs.dark = !prefs.dark; applyPrefs(); savePrefs(); }
+    function shareApp() { if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: "دیوانِ فرید ایپ" }).catch(() => {}); }
 
     function updateCounts() {
-      const dohra = items.filter(x => detectKind(x) === "dohra").length;
       document.getElementById("subAll").textContent = `${items.length} کلام`;
-      document.getElementById("subKafi").textContent = `${items.length - dohra} کافیاں`;
-      document.getElementById("subDohra").textContent = `${dohra} دوہڑے`;
+      document.getElementById("subKafi").textContent = `${items.length} کلام`;
       document.getElementById("subFav").textContent = `${favs.size} محفوظ`;
     }
 
-    async function loadData(showToast = false) {
+    async function loadData(showToastFlag = false) {
       try {
         const res = await fetch("./data/kalam.json?v=" + Date.now());
         const data = await res.json();
         items = Array.isArray(data) ? data : (data.items || []);
-      } catch (e) {
-        items = [];
-      }
+      } catch (e) { items = []; }
       updateCounts();
-      if (showToast) alert("ڈیٹا ریفریش ہو گیا");
+      if (showToastFlag) showToast("ڈیٹا ریفریش ہو گیا");
     }
 
+    applyPrefs();
     loadData();
   </script>
 </body>
