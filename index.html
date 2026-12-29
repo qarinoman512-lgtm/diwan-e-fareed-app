@@ -1,1039 +1,294 @@
 <!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دیوانِ فرید</title>
-  <style>
-    :root {
-      --green: #1b7a3d;
-      --green-dark: #12562a;
-      --bg: #eef2ef;
-      --surface: #ffffff;
-      --text: #18201b;
-      --muted: #5d6d63;
-      --border: #d7e0da;
-      --hit: #ffd54f;
-      --reader-size: 23px;
-      --reader-bg: var(--surface);
-      --reader-color: var(--text);
-    }
-    body.dark {
-      --bg: #0e1410;
-      --surface: #16201a;
-      --text: #eef3ef;
-      --muted: #9cb2a4;
-      --border: #26362c;
-      --hit: #b28900;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      text-align: right;
-      overflow-x: hidden;
-    }
-
-    /* Top Arch Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: linear-gradient(180deg, var(--green-dark), var(--green));
-      color: #fff;
-      padding: 12px 14px 20px;
-      border-bottom-left-radius: 26px;
-      border-bottom-right-radius: 26px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-    }
-    .topbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .app-title {
-      font-size: 21px;
-      font-weight: bold;
-      margin: 0;
-      text-align: center;
-      flex: 1;
-    }
-
-    /* Drawer */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 70;
-      display: none;
-    }
-    .backdrop.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -300px;
-      width: 285px;
-      max-width: 84vw;
-      height: 100%;
-      background: var(--surface);
-      z-index: 80;
-      transition: right 0.25s ease;
-      box-shadow: -4px 0 20px rgba(0,0,0,0.25);
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer.open { right: 0; }
-    .drawer-head {
-      background: linear-gradient(180deg, var(--green-dark), var(--green));
-      color: #fff;
-      padding: 24px 18px 20px;
-      text-align: center;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-    }
-    .drawer-dome { font-size: 40px; line-height: 1.2; }
-    .drawer-list { padding: 8px 0; flex: 1; overflow-y: auto; }
-    .drawer-item {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 14px 18px;
-      font-size: 16px;
-      text-align: right;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    /* Pages */
-    .page { display: none; padding: 14px; padding-bottom: 42px; }
-    .page.active { display: block; }
-
-    /* Home Grid */
-    .section-heading {
-      text-align: center;
-      font-size: 19px;
-      font-weight: bold;
-      color: var(--green);
-      margin: 8px 0 14px;
-    }
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 12px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .tile-icon { font-size: 28px; margin-bottom: 6px; }
-    .tile-title { font-size: 17px; font-weight: bold; }
-    .tile-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-    /* Inline Search Bar */
-    .inline-search {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-      min-width: 0;
-    }
-    .inline-search input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 15px;
-    }
-    .clear-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 5px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    /* Single-line Alphabet Strip */
-    .alpha-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      white-space: nowrap;
-      padding: 8px 4px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-    .alpha-strip::-webkit-scrollbar { display: none; }
-    .alpha-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 14px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .alpha-btn.active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
-
-    /* Filter Pills */
-    .pills {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
-    }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .pill.active {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
-
-    /* List Items */
-    .kalam-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-    .kalam-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      flex-shrink: 0;
-    }
-    .kalam-main { flex: 1; min-width: 0; }
-    .kalam-title { font-size: 17px; font-weight: bold; line-height: 1.7; }
-    .kalam-snippet { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 2px; }
-    .kalam-num { font-size: 12px; color: var(--muted); flex-shrink: 0; }
-
-    /* Search Page */
-    .search-box {
-      background: var(--surface);
-      border: 1.5px dashed var(--green);
-      border-radius: 18px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .search-box input {
-      width: 100%;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: var(--text);
-      font-size: 16px;
-    }
-    .mode-switch {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 12px;
-      font-size: 14px;
-    }
-    mark {
-      background: var(--hit);
-      color: #111;
-      padding: 0 3px;
-      border-radius: 4px;
-    }
-
-    /* Reader Page */
-    .reader-card {
-      background: var(--reader-bg);
-      color: var(--reader-color);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
-      min-height: 58vh;
-    }
-    .reader-title {
-      font-size: 21px;
-      font-weight: bold;
-      color: var(--green);
-      text-align: center;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    .reader-text {
-      font-size: var(--reader-size);
-      line-height: 2.35;
-      white-space: pre-line;
-      text-align: center;
-    }
-    .reader-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .action-card-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .reader-nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .nav-btn {
-      flex: 1;
-      padding: 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .nav-btn.primary {
-      background: var(--green);
-      color: #fff;
-      border-color: var(--green);
-    }
-
-    /* Settings Preview */
-    .settings-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .preview-box {
-      background: var(--reader-bg);
-      color: var(--reader-color);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      text-align: center;
-      font-size: var(--reader-size);
-      line-height: 2.2;
-      margin: 10px 0;
-    }
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .slider-row input[type="range"] { flex: 1; accent-color: var(--green); }
-    .color-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 14px;
-    }
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .empty { text-align: center; color: var(--muted); padding: 40px 14px; }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #141c17;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 120;
-      display: none;
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دیوانِ فرید</title>
+<style>
+:root { --green: #1b7a3d; --green-dark: #12562a; --bg: #eef2ef; --surface: #ffffff; --text: #18201b; --muted: #5d6d63; --border: #d7e0da; --hit: #ffd54f; --reader-size: 23px; --reader-bg: var(--surface); --reader-color: var(--text); }
+body.dark { --bg: #0e1410; --surface: #16201a; --text: #eef3ef; --muted: #9cb2a4; --border: #26362c; --hit: #b28900; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", sans-serif; background: var(--bg); color: var(--text); text-align: right; overflow-x: hidden; }
+.topbar { position: sticky; top: 0; z-index: 40; background: linear-gradient(180deg, var(--green-dark), var(--green)); color: #fff; padding: 12px 14px 20px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.14); color: #fff; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.app-title { font-size: 21px; font-weight: bold; margin: 0; text-align: center; flex: 1; }
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 70; display: none; }
+.backdrop.open { display: block; }
+.drawer { position: fixed; top: 0; right: -300px; width: 285px; max-width: 84vw; height: 100%; background: var(--surface); z-index: 80; transition: right 0.25s ease; box-shadow: -4px 0 20px rgba(0,0,0,0.25); display: flex; flex-direction: column; }
+.drawer.open { right: 0; }
+.drawer-head { background: linear-gradient(180deg, var(--green-dark), var(--green)); color: #fff; padding: 24px 18px 20px; text-align: center; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px; }
+.drawer-dome { font-size: 40px; line-height: 1.2; }
+.drawer-list { padding: 8px 0; flex: 1; overflow-y: auto; }
+.drawer-item { width: 100%; border: none; background: transparent; color: var(--text); padding: 14px 18px; font-size: 16px; text-align: right; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.page { display: none; padding: 14px; padding-bottom: 42px; }
+.page.active { display: block; }
+.section-heading { text-align: center; font-size: 19px; font-weight: bold; color: var(--green); margin: 8px 0 14px; }
+.grid-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 12px; text-align: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.tile-icon { font-size: 28px; margin-bottom: 6px; }
+.tile-title { font-size: 17px; font-weight: bold; }
+.tile-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.inline-search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 6px 10px; margin-bottom: 10px; min-width: 0; }
+.inline-search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--text); font-size: 15px; }
+.clear-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 10px; padding: 5px 10px; font-size: 12px; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+.alpha-strip { display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; padding: 8px 4px; margin-bottom: 10px; scrollbar-width: none; }
+.alpha-strip::-webkit-scrollbar { display: none; }
+.alpha-btn { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; flex-shrink: 0; cursor: pointer; }
+.alpha-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+.pills { display: flex; gap: 8px; margin-bottom: 10px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pill { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; cursor: pointer; flex-shrink: 0; }
+.pill.active { background: var(--green); color: #fff; border-color: var(--green); }
+.kalam-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.kalam-badge { width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+.kalam-main { flex: 1; min-width: 0; }
+.kalam-title { font-size: 17px; font-weight: bold; line-height: 1.7; }
+.kalam-snippet { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 2px; }
+.kalam-num { font-size: 12px; color: var(--muted); flex-shrink: 0; }
+.search-box { background: var(--surface); border: 1.5px dashed var(--green); border-radius: 18px; padding: 10px 14px; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.search-box input { width: 100%; border: none; outline: none; background: transparent; color: var(--text); font-size: 16px; }
+.mode-switch { display: flex; justify-content: center; gap: 14px; margin-bottom: 12px; font-size: 14px; }
+mark { background: var(--hit); color: #111; padding: 0 3px; border-radius: 4px; }
+.reader-card { background: var(--reader-bg); color: var(--reader-color); border: 1px solid var(--border); border-radius: 18px; padding: 18px 16px; min-height: 58vh; }
+.reader-title { font-size: 21px; font-weight: bold; color: var(--green); text-align: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.reader-text { font-size: var(--reader-size); line-height: 2.35; white-space: pre-line; text-align: center; }
+.reader-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.action-card-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
+.reader-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.nav-btn { flex: 1; padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 15px; font-weight: bold; cursor: pointer; }
+.nav-btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+.settings-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.preview-box { background: var(--reader-bg); color: var(--reader-color); border: 2px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; font-size: var(--reader-size); line-height: 2.2; margin: 10px 0; }
+.slider-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.slider-row input[type="range"] { flex: 1; accent-color: var(--green); }
+.color-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.empty { text-align: center; color: var(--muted); padding: 40px 14px; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #141c17; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 120; display: none; }
+</style>
 </head>
 <body>
-  <div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <div class="drawer-dome">🕌</div>
-      <div style="font-size:20px;font-weight:bold;">دیوانِ فرید</div>
-      <div style="font-size:12px;opacity:0.9;">خواجہ غلام فریدؒ</div>
-    </div>
-    <div class="drawer-list">
-      <button class="drawer-item" onclick="openPage('home')">🏠 ہوم / فہرست</button>
-      <button class="drawer-item" onclick="openPage('search')">🔍 تلاش (لفظ / نمبر)</button>
-      <button class="drawer-item" onclick="openFavs()">⭐ محفوظ کلام</button>
-      <button class="drawer-item" onclick="openPage('settings')">⚙️ سیٹنگز</button>
-      <button class="drawer-item" onclick="openPage('about')">ℹ️ ماخذ و پرائیویسی</button>
-      <button class="drawer-item" onclick="shareApp()">📤 شیئر کریں</button>
-    </div>
-  </aside>
-
-  <header class="topbar">
-    <div class="topbar-row">
-      <button class="icon-btn" onclick="toggleDrawer(true)" title="مینو">☰</button>
-      <h1 class="app-title" id="pageTitle">دیوانِ فرید</h1>
-      <button class="icon-btn" id="topActionBtn" onclick="openPage('search')" title="تلاش">🔍</button>
-    </div>
-  </header>
-
-  <!-- HOME PAGE -->
-  <section class="page active" id="page-home">
-    <div class="section-heading">دیوانِ فرید</div>
-    <div class="grid-cards">
-      <div class="tile" onclick="openList('all')">
-        <div class="tile-icon">📖</div>
-        <div class="tile-title">تمام کلام</div>
-        <div class="tile-sub" id="subAll">لوڈ ہو رہا ہے...</div>
-      </div>
-      <div class="tile" onclick="openList('kafi')">
-        <div class="tile-icon">🎶</div>
-        <div class="tile-title">کافیاں</div>
-        <div class="tile-sub">مکمل مجموعہ</div>
-      </div>
-      <div class="tile" onclick="openPage('search')">
-        <div class="tile-icon">🔍</div>
-        <div class="tile-title">تلاش</div>
-        <div class="tile-sub">لفظ یا نمبر سے تلاش</div>
-      </div>
-      <div class="tile" onclick="openFavs()">
-        <div class="tile-icon">⭐</div>
-        <div class="tile-title">محفوظ</div>
-        <div class="tile-sub" id="subFav">0 محفوظ</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIST PAGE -->
-  <section class="page" id="page-list">
-    <div class="inline-search">
-      <span>🔍</span>
-      <input type="search" id="listSearchInput" placeholder="یہیں سے لفظ یا نمبر تلاش کریں..." oninput="renderList()" />
-      <button class="clear-btn" onclick="clearListSearch()">صاف</button>
-    </div>
-    <div class="pills">
-      <button class="pill active" data-type="all" onclick="setListType('all')">سب</button>
-      <button class="pill" data-type="kafi" onclick="setListType('kafi')">کافیاں</button>
-      <button class="pill" data-type="fav" onclick="setListType('fav')">محفوظ</button>
-    </div>
-    <div class="alpha-strip" id="alphaStrip"></div>
-    <div id="listMeta" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
-    <div id="listContainer"></div>
-  </section>
-
-  <!-- SEARCH PAGE -->
-  <section class="page" id="page-search">
-    <div class="search-box">
-      <span>🔍</span>
-      <input type="search" id="searchInput" placeholder="لفظ، بیچ کا حصہ یا نمبر (مثلاً 5، 6، ملاں)..." oninput="runSearch()" />
-    </div>
-    <div class="mode-switch">
-      <label><input type="radio" name="smode" value="all" checked onchange="runSearch()" /> مکمل متن</label>
-      <label><input type="radio" name="smode" value="title" onchange="runSearch()" /> صرف عنوان</label>
-    </div>
-    <div id="searchMeta" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
-    <div id="searchResults"></div>
-  </section>
-
-  <!-- READER PAGE -->
-  <section class="page" id="page-reader">
-    <div class="inline-search">
-      <span>🔍</span>
-      <input type="search" id="readerSearchInput" placeholder="اسی کلام میں لفظ تلاش کریں..." oninput="applyReaderHighlight()" />
-      <button class="clear-btn" onclick="clearReaderSearch()">صاف</button>
-    </div>
-    <div class="reader-card">
-      <div class="reader-title" id="readerTitle"></div>
-      <div class="reader-text" id="readerText"></div>
-    </div>
-    <div class="reader-actions">
-      <button class="action-card-btn" id="readerFavBtn" onclick="toggleCurrentFav()">☆ محفوظ</button>
-      <button class="action-card-btn" onclick="copyCurrentKalam()">📋 کاپی</button>
-      <button class="action-card-btn" onclick="shareCurrentKalam()">📤 شیئر</button>
-    </div>
-    <div class="reader-nav">
-      <button class="nav-btn" onclick="stepReader(-1)">→ پچھلا</button>
-      <button class="nav-btn primary" onclick="stepReader(1)">اگلا ←</button>
-    </div>
-  </section>
-
-  <!-- SETTINGS PAGE -->
-  <section class="page" id="page-settings">
-    <div class="settings-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>فونٹ سائز (لائیو نمونہ)</strong>
-        <span id="fontSizeLabel">23px</span>
-      </div>
-      <div class="preview-box" id="fontPreview">اج سانولڑے مُکلایا سر بار دُکھاں دا چایا!</div>
-      <div class="slider-row">
-        <button class="clear-btn" onclick="changeFont(-2)">A-</button>
-        <input type="range" id="fontSlider" min="16" max="38" value="23" oninput="setFontSize(this.value)" />
-        <button class="clear-btn" onclick="changeFont(2)">A+</button>
-      </div>
-      <div class="color-row">
-        <label>بیک گراؤنڈ <input type="color" id="bgColorPicker" value="#ffffff" onchange="updateReaderColors()" /></label>
-        <label>ٹیکسٹ رنگ <input type="color" id="textColorPicker" value="#18201b" onchange="updateReaderColors()" /></label>
-        <button class="clear-btn" onclick="resetReaderColors()">ری سیٹ</button>
-      </div>
-    </div>
-
-    <div class="settings-box switch-row">
-      <div>
-        <div style="font-weight:bold;">اسکرین آن رکھیں (Keep Awake)</div>
-        <div style="font-size:12px;color:var(--muted);">مطالعہ کے دوران ڈسپلے بند نہ ہو</div>
-      </div>
-      <input type="checkbox" id="wakeLockToggle" onchange="toggleWakeLock(this.checked)" />
-    </div>
-
-    <div class="kalam-item" onclick="toggleTheme()">
-      <div class="kalam-badge">🌓</div>
-      <div class="kalam-main">
-        <div class="kalam-title">ڈارک / لائٹ تھیم</div>
-        <div class="kalam-snippet">پوری ایپ کا رنگ تبدیل کریں</div>
-      </div>
-    </div>
-    <div class="kalam-item" onclick="loadData(true)">
-      <div class="kalam-badge">↻</div>
-      <div class="kalam-main">
-        <div class="kalam-title">ڈیٹا دوبارہ لوڈ کریں</div>
-        <div class="kalam-snippet">data/kalam.json</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT PAGE -->
-  <section class="page" id="page-about">
-    <div class="settings-box">
-      <div style="font-size:18px;font-weight:bold;color:var(--green);margin-bottom:8px;">دیوانِ فرید</div>
-      <div style="font-size:14px;line-height:2;">
-        یہ ایپ حضرت خواجہ غلام فریدؒ کے کلام کے مطالعے کے لیے تیار کی گئی ہے۔ محفوظ کردہ فہرست اور سیٹنگز صرف آپ کے فون میں مقامی طور پر محفوظ رہتی ہیں؛ کوئی ذاتی ڈیٹا سرور پر نہیں بھیجا جاتا۔
-      </div>
-    </div>
-  </section>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const ALPHABET = ["سب","ا","آ","ب","پ","ت","ٹ","ث","ج","چ","ح","خ","د","ڈ","ذ","ر","ڑ","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ہ","ی","ے"];
-    const FAV_KEY = "df_favs_v3";
-    const PREF_KEY = "df_prefs_v2";
-    let items = [], currentList = [], readerIndex = 0, wakeSentinel = null;
-    let listType = "all", listLetter = "سب";
-    let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
-    let prefs = Object.assign({ fontSize: 23, readerBg: "", readerColor: "", dark: false, keepAwake: false }, JSON.parse(localStorage.getItem(PREF_KEY) || "{}"));
-
-    const norm = s => (s || "").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ۃ/g, "ہ").replace(/ئ/g, "ی").trim();
-    const esc = s => (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      clearTimeout(showToast._tm);
-      showToast._tm = setTimeout(() => { t.style.display = "none"; }, 1800);
-    }
-
-    function savePrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }
-
-    function applyPrefs() {
-      document.body.classList.toggle("dark", !!prefs.dark);
-      document.documentElement.style.setProperty("--reader-size", prefs.fontSize + "px");
-      document.getElementById("fontSlider").value = prefs.fontSize;
-      document.getElementById("fontSizeLabel").textContent = prefs.fontSize + "px";
-
-      const defaultBg = prefs.dark ? "#16201a" : "#ffffff";
-      const defaultColor = prefs.dark ? "#eef3ef" : "#18201b";
-      const bg = prefs.readerBg || defaultBg;
-      const color = prefs.readerColor || defaultColor;
-      document.documentElement.style.setProperty("--reader-bg", bg);
-      document.documentElement.style.setProperty("--reader-color", color);
-      document.getElementById("bgColorPicker").value = bg;
-      document.getElementById("textColorPicker").value = color;
-      document.getElementById("wakeLockToggle").checked = !!prefs.keepAwake;
-    }
-
-    async function toggleWakeLock(enabled) {
-      prefs.keepAwake = !!enabled;
-      savePrefs();
-      if (!("wakeLock" in navigator)) {
-        showToast(enabled ? "اس ڈیوائس میں سیٹنگ محفوظ ہو گئی" : "بند کر دیا گیا");
-        return;
-      }
-      try {
-        if (enabled) {
-          wakeSentinel = await navigator.wakeLock.request("screen");
-          showToast("اسکرین آن رہے گی");
-        } else if (wakeSentinel) {
-          await wakeSentinel.release();
-          wakeSentinel = null;
-          showToast("اسکرین لاک بحال");
-        }
-      } catch (e) {
-        showToast("سیٹنگ محفوظ ہو گئی");
-      }
-    }
-
-    function setFontSize(val) {
-      prefs.fontSize = Math.max(16, Math.min(38, Number(val) || 23));
-      applyPrefs();
-      savePrefs();
-    }
-
-    function changeFont(d) { setFontSize(prefs.fontSize + d); }
-
-    function updateReaderColors() {
-      prefs.readerBg = document.getElementById("bgColorPicker").value;
-      prefs.readerColor = document.getElementById("textColorPicker").value;
-      applyPrefs();
-      savePrefs();
-    }
-
-    function resetReaderColors() {
-      prefs.readerBg = "";
-      prefs.readerColor = "";
-      applyPrefs();
-      savePrefs();
-      showToast("رنگ ری سیٹ ہو گئے");
-    }
-
-    function toggleDrawer(open) {
-      document.getElementById("drawer").classList.toggle("open", open);
-      document.getElementById("backdrop").classList.toggle("open", open);
-    }
-
-    function openPage(name) {
-      toggleDrawer(false);
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById("page-" + name).classList.add("active");
-      const titles = { home: "دیوانِ فرید", list: "فہرستِ کلام", search: "تلاش", reader: "مطالعہ", settings: "سیٹنگز", about: "ماخذ و پرائیویسی" };
-      document.getElementById("pageTitle").textContent = titles[name] || "دیوانِ فرید";
-      const actionBtn = document.getElementById("topActionBtn");
-      if (name === "home") {
-        actionBtn.textContent = "🔍";
-        actionBtn.onclick = () => openPage("search");
-      } else {
-        actionBtn.textContent = "🏠";
-        actionBtn.onclick = () => openPage("home");
-      }
-    }
-
-    function openList(type) {
-      listType = type;
-      listLetter = "سب";
-      document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.type === type));
-      renderAlpha();
-      renderList();
-      openPage("list");
-    }
-
-    function openFavs() { openList("fav"); }
-
-    function setListType(type) {
-      listType = type;
-      document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.type === type));
-      renderList();
-    }
-
-    function renderAlpha() {
-      const strip = document.getElementById("alphaStrip");
-      strip.innerHTML = ALPHABET.map(ch =>
-        `<button class="alpha-btn ${listLetter === ch ? "active" : ""}" onclick="setLetter('${ch}')">${ch}</button>`
-      ).join("");
-    }
-
-    function setLetter(ch) { listLetter = ch; renderAlpha(); renderList(); }
-    function clearListSearch() { document.getElementById("listSearchInput").value = ""; renderList(); }
-
-    function highlightText(raw, query) {
-      const safe = esc(raw || "");
-      const q = (query || "").replace(/^(کافی|کافیاں|نمبر)\s*/i, "").trim();
-      if (!q || /^\d+$/.test(q)) return safe;
-      const parts = q.split(/\s+/).filter(Boolean).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-      if (!parts.length) return safe;
-      return safe.replace(new RegExp("(" + parts.join("|") + ")", "gi"), "<mark>$1</mark>");
-    }
-
-    function renderList() {
-      const q = (document.getElementById("listSearchInput").value || "").trim();
-      const numMatch = q.match(/^(?:کافی|کافیاں|نمبر)?\s*#?\s*(\d+)$/i);
-      const qn = norm(q.replace(/^(کافی|کافیاں)\s*/i, ""));
-
-      currentList = items.filter(it => {
-        if (listType === "fav" && !favs.has(String(it.number))) return false;
-        if (listLetter !== "سب") {
-          const first = norm(it.title || it.text || it.original || "");
-          if (!first.startsWith(norm(listLetter))) return false;
-        }
-        if (q) {
-          const num = String(it.number || "").trim();
-          if (numMatch) return num === numMatch[1];
-          const hay = norm((it.title || "") + " " + (it.text || it.original || "") + " " + num);
-          if (!hay.includes(qn)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("listMeta").textContent = `کل کلام: ${currentList.length}`;
-      const box = document.getElementById("listContainer");
-      if (!currentList.length) { box.innerHTML = '<div class="empty">کوئی کلام نہیں ملا۔</div>'; return; }
-
-      box.innerHTML = currentList.slice(0, 150).map((it, idx) => {
-        const text = (it.text || it.original || "").replace(/\s+/g, " ").trim();
-        return `
-          <div class="kalam-item" onclick="openReader(${idx}, '${esc(q)}')">
-            <div class="kalam-badge">ک</div>
-            <div class="kalam-main">
-              <div class="kalam-title">${highlightText(it.title || ("کلام " + it.number), q)}</div>
-              <div class="kalam-snippet">${highlightText(text.slice(0, 85), q)}</div>
-            </div>
-            <div class="kalam-num">#${esc(String(it.number || idx + 1))}</div>
-          </div>`;
-      }).join("");
-    }
-
-    function runSearch() {
-      const q = (document.getElementById("searchInput").value || "").trim();
-      const mode = document.querySelector('input[name="smode"]:checked').value;
-      const box = document.getElementById("searchResults");
-      const meta = document.getElementById("searchMeta");
-
-      if (!q) { meta.textContent = ""; box.innerHTML = '<div class="empty">لفظ یا نمبر لکھیں (مثلاً 5، 6، ملاں)۔</div>'; return; }
-
-      const numMatch = q.match(/^(?:کافی|کافیاں|نمبر)?\s*#?\s*(\d+)$/i);
-      const qn = norm(q.replace(/^(کافی|کافیاں)\s*/i, ""));
-
-      currentList = items.filter(it => {
-        const num = String(it.number || "").trim();
-        if (numMatch) return num === numMatch[1];
-        const title = norm(it.title || "");
-        const body = norm(it.text || it.original || "");
-        if (mode === "title") return title.includes(qn);
-        return (title + " " + body + " " + num).includes(qn);
-      });
-
-      meta.textContent = `نتائج: ${currentList.length}`;
-      if (!currentList.length) { box.innerHTML = '<div class="empty">کوئی کلام نہیں ملا۔</div>'; return; }
-
-      box.innerHTML = currentList.slice(0, 100).map((it, idx) => {
-        const body = it.text || it.original || "";
-        const line = body.split(/\n+/).find(l => norm(l).includes(qn)) || body.slice(0, 90);
-        return `
-          <div class="kalam-item" onclick="openReader(${idx}, '${esc(q)}')">
-            <div class="kalam-badge">ک</div>
-            <div class="kalam-main">
-              <div class="kalam-title">${highlightText(it.title || ("کلام " + it.number), q)}</div>
-              <div class="kalam-snippet">${highlightText(line, q)}</div>
-            </div>
-            <div class="kalam-num">#${esc(String(it.number || idx + 1))}</div>
-          </div>`;
-      }).join("");
-    }
-
-    function openReader(idx, q = "") {
-      readerIndex = idx;
-      const it = currentList[readerIndex];
-      if (!it) return;
-      document.getElementById("readerSearchInput").value = q;
-      document.getElementById("readerTitle").textContent = `${it.title || "کلام"} (#${it.number || ""})`;
-      applyReaderHighlight();
-      updateFavBtn();
-      openPage("reader");
-    }
-
-    function applyReaderHighlight() {
-      const it = currentList[readerIndex];
-      if (!it) return;
-      const q = document.getElementById("readerSearchInput").value || "";
-      const body = it.text || it.original || "";
-      document.getElementById("readerText").innerHTML = q ? highlightText(body, q) : esc(body);
-    }
-
-    function clearReaderSearch() { document.getElementById("readerSearchInput").value = ""; applyReaderHighlight(); }
-
-    function stepReader(delta) {
-      const next = readerIndex + delta;
-      if (next >= 0 && next < currentList.length) openReader(next, document.getElementById("readerSearchInput").value || "");
-    }
-
-    function toggleCurrentFav() {
-      const it = currentList[readerIndex];
-      if (!it) return;
-      const num = String(it.number || "");
-      if (favs.has(num)) favs.delete(num); else favs.add(num);
-      localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
-      updateCounts();
-      updateFavBtn();
-      showToast(favs.has(num) ? "محفوظ ہو گیا" : "محفوظ سے ہٹا دیا گیا");
-    }
-
-    function updateFavBtn() {
-      const it = currentList[readerIndex];
-      const active = it && favs.has(String(it.number || ""));
-      document.getElementById("readerFavBtn").textContent = active ? "★ محفوظ" : "☆ محفوظ";
-    }
-
-    function getCurrentShareText() {
-      const it = currentList[readerIndex];
-      if (!it) return "";
-      return `${it.title || "کلام"} (#${it.number || ""})\n\n${it.text || it.original || ""}`;
-    }
-
-    function copyCurrentKalam() {
-      const txt = getCurrentShareText();
-      if (!txt) return;
-      navigator.clipboard?.writeText(txt).then(() => showToast("کاپی ہو گیا")).catch(() => showToast("کاپی نہیں ہو سکا"));
-    }
-
-    function shareCurrentKalam() {
-      const txt = getCurrentShareText();
-      if (!txt) return;
-      if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: txt }).catch(() => {});
-      else copyCurrentKalam();
-    }
-
-    function toggleTheme() { prefs.dark = !prefs.dark; applyPrefs(); savePrefs(); }
-    function shareApp() { if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: "دیوانِ فرید ایپ" }).catch(() => {}); }
-
-    function updateCounts() {
-      document.getElementById("subAll").textContent = `${items.length} کلام`;
-      document.getElementById("subFav").textContent = `${favs.size} محفوظ`;
-    }
-
-    async function loadData(showToastFlag = false) {
-      try {
-        const res = await fetch("./data/kalam.json?v=" + Date.now());
-        const data = await res.json();
-        items = Array.isArray(data) ? data : (data.items || []);
-      } catch (e) { items = []; }
-      updateCounts();
-      if (showToastFlag) showToast("ڈیٹا ریفریش ہو گیا");
-    }
-
-    applyPrefs();
-    loadData();   
-    let navHistory = ["home"];
-    let isPopping = false;
-
-    function openPage(name, fromPop = false) {
-      const wasDrawerOpen = document.getElementById("drawer").classList.contains("open");
-      toggleDrawer(false);
-      if (wasDrawerOpen && fromPop) {
-        try { history.pushState({ page: name }, "", ""); } catch (e) {}
-        return;
-      }
-
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.getElementById("page-" + name).classList.add("active");
-      const titles = {
-        home: "دیوانِ فرید",
-        list: "فہرستِ کلام",
-        search: "تلاش",
-        reader: "مطالعہ",
-        settings: "سیٹنگز",
-        about: "ماخذ و پرائیویسی"
-      };
-      document.getElementById("pageTitle").textContent = titles[name] || "دیوانِ فرید";
-      const actionBtn = document.getElementById("topActionBtn");
-      if (name === "home") {
-        actionBtn.textContent = "🔍";
-        actionBtn.onclick = () => openPage("search");
-      } else {
-        actionBtn.textContent = "🏠";
-        actionBtn.onclick = () => openPage("home");
-      }
-
-      if (!fromPop) {
-        if (navHistory[navHistory.length - 1] !== name) navHistory.push(name);
-        try { history.pushState({ page: name }, "", ""); } catch (e) {}
-      }
-    }
-
-    function handleBackNavigation() {
-      const drawer = document.getElementById("drawer");
-      if (drawer && drawer.classList.contains("open")) {
-        toggleDrawer(false);
-        return true;
-      }
-      if (navHistory.length > 1) {
-        navHistory.pop();
-        const prev = navHistory[navHistory.length - 1] || "home";
-        openPage(prev, true);
-        return true;
-      }
-      const activePage = document.querySelector(".page.active");
-      if (activePage && activePage.id !== "page-home") {
-        openPage("home", true);
-        return true;
-      }
-      return false;
-    }
-
-    window.addEventListener("popstate", () => {
-      isPopping = true;
-      const handled = handleBackNavigation();
-      if (!handled) {
-        try { history.pushState({ page: "home" }, "", ""); } catch (e) {}
-      }
-      isPopping = false;
-    });
-
-    try { history.replaceState({ page: "home" }, "", ""); } catch (e) {}
-
-(function bindCapacitorBack() {
-  const capApp =
-    (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) ||
-    window.App;
-  if (!capApp || typeof capApp.addListener !== "function") return;
-
-  let lastBackPress = 0;
-
-  capApp.addListener("backButton", ({ canGoBack }) => {
-    if (typeof handleBackNavigation === "function" && handleBackNavigation()) {
-      return;
-    }
-
-    const activePage = document.querySelector(".page.active");
-    const pageId = activePage ? activePage.id : "";
-    const isHome = !pageId || pageId === "page-home" || pageId === "home";
-
-    if (isHome && typeof navHistory !== "undefined" && Array.isArray(navHistory)) {
-      navHistory.length = 0;
-      navHistory.push("home");
-    }
-
-    const noInnerHistory =
-      typeof navHistory === "undefined" || !Array.isArray(navHistory) || navHistory.length <= 1;
-
-    if (!isHome || !noInnerHistory) {
-      if (canGoBack) {
-        window.history.back();
-      }
-      return;
-    }
-
-    const now = Date.now();
-    if (now - lastBackPress < 2500) {
-      lastBackPress = 0;
-      capApp.exitApp();
-    } else {
-      lastBackPress = now;
-      if (typeof showToast === "function") {
-        showToast("بند کرنے کے لیے دوبارہ بیک دبائیں");
-      }
-    }
+<div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<div class="drawer-dome">🕌</div>
+<div style="font-size:20px;font-weight:bold;">دیوانِ فرید</div>
+<div style="font-size:12px;opacity:0.9;">خواجہ غلام فریدؒ</div>
+</div>
+<div class="drawer-list">
+<button class="drawer-item" onclick="openPage('home')">🏠 ہوم / فہرست</button>
+<button class="drawer-item" onclick="openPage('search')">🔍 تلاش (لفظ / نمبر)</button>
+<button class="drawer-item" onclick="openFavs()">⭐ محفوظ کلام</button>
+<button class="drawer-item" onclick="openPage('settings')">⚙️ سیٹنگز</button>
+<button class="drawer-item" onclick="openPage('about')">ℹ️ ماخذ و پرائیویسی</button>
+<button class="drawer-item" onclick="shareApp()">📤 شیئر کریں</button>
+</div>
+</aside>
+<header class="topbar">
+<div class="topbar-row">
+<button class="icon-btn" onclick="toggleDrawer(true)" title="مینو">☰</button>
+<h1 class="app-title" id="pageTitle">دیوانِ فرید</h1>
+<button class="icon-btn" id="topActionBtn" onclick="openPage('search')" title="تلاش">🔍</button>
+</div>
+</header>
+<section class="page active" id="page-home">
+<div class="section-heading">دیوانِ فرید</div>
+<div class="grid-cards">
+<div class="tile" onclick="openList('all')"><div class="tile-icon">📖</div><div class="tile-title">تمام کلام</div><div class="tile-sub" id="subAll">لوڈ ہو رہا ہے...</div></div>
+<div class="tile" onclick="openList('kafi')"><div class="tile-icon">🎶</div><div class="tile-title">کافیاں</div><div class="tile-sub">مکمل مجموعہ</div></div>
+<div class="tile" onclick="openPage('search')"><div class="tile-icon">🔍</div><div class="tile-title">تلاش</div><div class="tile-sub">لفظ یا نمبر سے تلاش</div></div>
+<div class="tile" onclick="openFavs()"><div class="tile-icon">⭐</div><div class="tile-title">محفوظ</div><div class="tile-sub" id="subFav">0 محفوظ</div></div>
+</div>
+</section>
+<section class="page" id="page-list">
+<div class="inline-search"><span>🔍</span><input type="search" id="listSearchInput" placeholder="یہیں سے لفظ یا نمبر تلاش کریں..." oninput="renderList()" /><button class="clear-btn" onclick="clearListSearch()">صاف</button></div>
+<div class="pills">
+<button class="pill active" data-type="all" onclick="setListType('all')">سب</button>
+<button class="pill" data-type="kafi" onclick="setListType('kafi')">کافیاں</button>
+<button class="pill" data-type="fav" onclick="setListType('fav')">محفوظ</button>
+</div>
+<div class="alpha-strip" id="alphaStrip"></div>
+<div id="listMeta" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+<div id="listContainer"></div>
+</section>
+<section class="page" id="page-search">
+<div class="search-box"><span>🔍</span><input type="search" id="searchInput" placeholder="لفظ، بیچ کا حصہ یا نمبر (مثلاً 5، 6، ملاں)..." oninput="runSearch()" /></div>
+<div class="mode-switch">
+<label><input type="radio" name="smode" value="all" checked onchange="runSearch()" /> مکمل متن</label>
+<label><input type="radio" name="smode" value="title" onchange="runSearch()" /> صرف عنوان</label>
+</div>
+<div id="searchMeta" style="font-size:12px;color:var(--muted);margin-bottom:8px;"></div>
+<div id="searchResults"></div>
+</section>
+<section class="page" id="page-reader">
+<div class="inline-search"><span>🔍</span><input type="search" id="readerSearchInput" placeholder="اسی کلام میں لفظ تلاش کریں..." oninput="applyReaderHighlight()" /><button class="clear-btn" onclick="clearReaderSearch()">صاف</button></div>
+<div class="reader-card"><div class="reader-title" id="readerTitle"></div><div class="reader-text" id="readerText"></div></div>
+<div class="reader-actions">
+<button class="action-card-btn" id="readerFavBtn" onclick="toggleCurrentFav()">☆ محفوظ</button>
+<button class="action-card-btn" onclick="copyCurrentKalam()">📋 کاپی</button>
+<button class="action-card-btn" onclick="shareCurrentKalam()">📤 شیئر</button>
+</div>
+<div class="reader-nav">
+<button class="nav-btn" onclick="stepReader(-1)">→ پچھلا</button>
+<button class="nav-btn primary" onclick="stepReader(1)">اگلا ←</button>
+</div>
+</section>
+<section class="page" id="page-settings">
+<div class="settings-box">
+<div style="display:flex;justify-content:space-between;align-items:center;"><strong>فونٹ سائز (لائیو نمونہ)</strong><span id="fontSizeLabel">23px</span></div>
+<div class="preview-box" id="fontPreview">اج سانولڑے مُکلایا سر بار دُکھاں دا چایا!</div>
+<div class="slider-row">
+<button class="clear-btn" onclick="changeFont(-2)">A-</button>
+<input type="range" id="fontSlider" min="16" max="38" value="23" oninput="setFontSize(this.value)" />
+<button class="clear-btn" onclick="changeFont(2)">A+</button>
+</div>
+<div class="color-row">
+<label>بیک گراؤنڈ <input type="color" id="bgColorPicker" value="#ffffff" onchange="updateReaderColors()" /></label>
+<label>ٹیکسٹ رنگ <input type="color" id="textColorPicker" value="#18201b" onchange="updateReaderColors()" /></label>
+<button class="clear-btn" onclick="resetReaderColors()">ری سیٹ</button>
+</div>
+</div>
+<div class="settings-box switch-row">
+<div><div style="font-weight:bold;">اسکرین آن رکھیں (Keep Awake)</div><div style="font-size:12px;color:var(--muted);">مطالعہ کے دوران ڈسپلے بند نہ ہو</div></div>
+<input type="checkbox" id="wakeLockToggle" onchange="toggleWakeLock(this.checked)" />
+</div>
+<div class="kalam-item" onclick="toggleTheme()"><div class="kalam-badge">🌓</div><div class="kalam-main"><div class="kalam-title">ڈارک / لائٹ تھیم</div><div class="kalam-snippet">پوری ایپ کا رنگ تبدیل کریں</div></div></div>
+<div class="kalam-item" onclick="loadData(true)"><div class="kalam-badge">↻</div><div class="kalam-main"><div class="kalam-title">ڈیٹا دوبارہ لوڈ کریں</div><div class="kalam-snippet">data/kalam.json</div></div></div>
+</section>
+<section class="page" id="page-about">
+<div class="settings-box">
+<div style="font-size:18px;font-weight:bold;color:var(--green);margin-bottom:8px;">دیوانِ فرید</div>
+<div style="font-size:14px;line-height:2;">یہ ایپ حضرت خواجہ غلام فریدؒ کے کلام کے مطالعے کے لیے تیار کی گئی ہے۔ محفوظ کردہ فہرست اور سیٹنگز صرف آپ کے فون میں مقامی طور پر محفوظ رہتی ہیں؛ کوئی ذاتی ڈیٹا سرور پر نہیں بھیجا جاتا۔</div>
+</div>
+</section>
+<div class="toast" id="toast"></div>
+<script>
+const ALPHABET = ["سب","ا","آ","ب","پ","ت","ٹ","ث","ج","چ","ح","خ","د","ڈ","ذ","ر","ڑ","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ہ","ی","ے"];
+const FAV_KEY = "df_favs_v3";
+const PREF_KEY = "df_prefs_v2";
+let items = [], currentList = [], readerIndex = 0, wakeSentinel = null;
+let listType = "all", listLetter = "سب";
+let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+let prefs = Object.assign({ fontSize: 23, readerBg: "", readerColor: "", dark: false, keepAwake: false }, JSON.parse(localStorage.getItem(PREF_KEY) || "{}"));
+const norm = s => (s || "").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ۃ/g, "ہ").replace(/ئ/g, "ی").trim();
+const esc = s => (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(showToast._tm); showToast._tm = setTimeout(() => { t.style.display = "none"; }, 1800); }
+function savePrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }
+function applyPrefs() {
+  document.body.classList.toggle("dark", !!prefs.dark);
+  document.documentElement.style.setProperty("--reader-size", prefs.fontSize + "px");
+  document.getElementById("fontSlider").value = prefs.fontSize;
+  document.getElementById("fontSizeLabel").textContent = prefs.fontSize + "px";
+  const defaultBg = prefs.dark ? "#16201a" : "#ffffff";
+  const defaultColor = prefs.dark ? "#eef3ef" : "#18201b";
+  const bg = prefs.readerBg || defaultBg;
+  const color = prefs.readerColor || defaultColor;
+  document.documentElement.style.setProperty("--reader-bg", bg);
+  document.documentElement.style.setProperty("--reader-color", color);
+  document.getElementById("bgColorPicker").value = bg;
+  document.getElementById("textColorPicker").value = color;
+  document.getElementById("wakeLockToggle").checked = !!prefs.keepAwake;
+}
+async function toggleWakeLock(enabled) {
+  prefs.keepAwake = !!enabled; savePrefs();
+  if (!("wakeLock" in navigator)) { showToast(enabled ? "اس ڈیوائس میں سیٹنگ محفوظ ہو گئی" : "بند کر دیا گیا"); return; }
+  try {
+    if (enabled) { wakeSentinel = await navigator.wakeLock.request("screen"); showToast("اسکرین آن رہے گی"); }
+    else if (wakeSentinel) { await wakeSentinel.release(); wakeSentinel = null; showToast("اسکرین لاک بحال"); }
+  } catch (e) { showToast("سیٹنگ محفوظ ہو گئی"); }
+}
+function setFontSize(val) { prefs.fontSize = Math.max(16, Math.min(38, Number(val) || 23)); applyPrefs(); savePrefs(); }
+function changeFont(d) { setFontSize(prefs.fontSize + d); }
+function updateReaderColors() { prefs.readerBg = document.getElementById("bgColorPicker").value; prefs.readerColor = document.getElementById("textColorPicker").value; applyPrefs(); savePrefs(); }
+function resetReaderColors() { prefs.readerBg = ""; prefs.readerColor = ""; applyPrefs(); savePrefs(); showToast("رنگ ری سیٹ ہو گئے"); }
+function toggleDrawer(open) { document.getElementById("drawer").classList.toggle("open", open); document.getElementById("backdrop").classList.toggle("open", open); }
+function openPage(name) {
+  toggleDrawer(false);
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-" + name).classList.add("active");
+  const titles = { home: "دیوانِ فرید", list: "فہرستِ کلام", search: "تلاش", reader: "مطالعہ", settings: "سیٹنگز", about: "ماخذ و پرائیویسی" };
+  document.getElementById("pageTitle").textContent = titles[name] || "دیوانِ فرید";
+  const actionBtn = document.getElementById("topActionBtn");
+  if (name === "home") { actionBtn.textContent = "🔍"; actionBtn.onclick = () => openPage("search"); }
+  else { actionBtn.textContent = "🏠"; actionBtn.onclick = () => openPage("home"); }
+}
+function openList(type) { listType = type; listLetter = "سب"; document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.type === type)); renderAlpha(); renderList(); openPage("list"); }
+function openFavs() { openList("fav"); }
+function setListType(type) { listType = type; document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.type === type)); renderList(); }
+function renderAlpha() { document.getElementById("alphaStrip").innerHTML = ALPHABET.map(ch => `<button class="alpha-btn ${listLetter === ch ? "active" : ""}" onclick="setLetter('${ch}')">${ch}</button>`).join(""); }
+function setLetter(ch) { listLetter = ch; renderAlpha(); renderList(); }
+function clearListSearch() { document.getElementById("listSearchInput").value = ""; renderList(); }
+function highlightText(raw, query) {
+  const safe = esc(raw || "");
+  const q = (query || "").replace(/^(کافی|کافیاں|نمبر)\s*/i, "").trim();
+  if (!q || /^\d+$/.test(q)) return safe;
+  const parts = q.split(/\s+/).filter(Boolean).map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!parts.length) return safe;
+  return safe.replace(new RegExp("(" + parts.join("|") + ")", "gi"), "<mark>$1</mark>");
+}
+function renderList() {
+  const q = (document.getElementById("listSearchInput").value || "").trim();
+  const numMatch = q.match(/^(?:کافی|کافیاں|نمبر)?\s*#?\s*(\d+)$/i);
+  const qn = norm(q.replace(/^(کافی|کافیاں)\s*/i, ""));
+  currentList = items.filter(it => {
+    if (listType === "fav" && !favs.has(String(it.number))) return false;
+    if (listLetter !== "سب") { const first = norm(it.title || it.text || it.original || ""); if (!first.startsWith(norm(listLetter))) return false; }
+    if (q) { const num = String(it.number || "").trim(); if (numMatch) return num === numMatch[1]; const hay = norm((it.title || "") + " " + (it.text || it.original || "") + " " + num); if (!hay.includes(qn)) return false; }
+    return true;
   });
-})();
-
-  const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-  if (!capApp || typeof capApp.addListener !== "function") return;
-
-  let lastBackPress = 0;
-
-  capApp.addListener("backButton", ({ canGoBack }) => {
-    if (typeof handleBackNavigation === "function" && handleBackNavigation()) {
-      return;
-    }
-
-    if (canGoBack || window.history.length > 1) {
-      window.history.back();
-      return;
-    }
-
-    const now = Date.now();
-    if (now - lastBackPress < 2000) {
-      capApp.exitApp();
-    } else {
-      lastBackPress = now;
-      if (typeof showToast === "function") {
-        showToast("Press back again to exit");
-      }
-    }
+  document.getElementById("listMeta").textContent = `کل کلام: ${currentList.length}`;
+  const box = document.getElementById("listContainer");
+  if (!currentList.length) { box.innerHTML = '<div class="empty">کوئی کلام نہیں ملا۔</div>'; return; }
+  box.innerHTML = currentList.slice(0, 150).map((it, idx) => {
+    const text = (it.text || it.original || "").replace(/\s+/g, " ").trim();
+    return `<div class="kalam-item" onclick="openReader(${idx}, '${esc(q)}')"><div class="kalam-badge">ک</div><div class="kalam-main"><div class="kalam-title">${highlightText(it.title || ("کلام " + it.number), q)}</div><div class="kalam-snippet">${highlightText(text.slice(0, 85), q)}</div></div><div class="kalam-num">#${esc(String(it.number || idx + 1))}</div></div>`;
+  }).join("");
+}
+function runSearch() {
+  const q = (document.getElementById("searchInput").value || "").trim();
+  const mode = document.querySelector('input[name="smode"]:checked').value;
+  const box = document.getElementById("searchResults");
+  const meta = document.getElementById("searchMeta");
+  if (!q) { meta.textContent = ""; box.innerHTML = '<div class="empty">لفظ یا نمبر لکھیں (مثلاً 5، 6، ملاں)۔</div>'; return; }
+  const numMatch = q.match(/^(?:کافی|کافیاں|نمبر)?\s*#?\s*(\d+)$/i);
+  const qn = norm(q.replace(/^(کافی|کافیاں)\s*/i, ""));
+  currentList = items.filter(it => {
+    const num = String(it.number || "").trim();
+    if (numMatch) return num === numMatch[1];
+    const title = norm(it.title || "");
+    const body = norm(it.text || it.original || "");
+    if (mode === "title") return title.includes(qn);
+    return (title + " " + body + " " + num).includes(qn);
   });
-})();
-</script>    
-</body>   
+  meta.textContent = `نتائج: ${currentList.length}`;
+  if (!currentList.length) { box.innerHTML = '<div class="empty">کوئی کلام نہیں ملا۔</div>'; return; }
+  box.innerHTML = currentList.slice(0, 100).map((it, idx) => {
+    const body = it.text || it.original || "";
+    const line = body.split(/\n+/).find(l => norm(l).includes(qn)) || body.slice(0, 90);
+    return `<div class="kalam-item" onclick="openReader(${idx}, '${esc(q)}')"><div class="kalam-badge">ک</div><div class="kalam-main"><div class="kalam-title">${highlightText(it.title || ("کلام " + it.number), q)}</div><div class="kalam-snippet">${highlightText(line, q)}</div></div><div class="kalam-num">#${esc(String(it.number || idx + 1))}</div></div>`;
+  }).join("");
+}
+function openReader(idx, q = "") { readerIndex = idx; const it = currentList[readerIndex]; if (!it) return; document.getElementById("readerSearchInput").value = q; document.getElementById("readerTitle").textContent = `${it.title || "کلام"} (#${it.number || ""})`; applyReaderHighlight(); updateFavBtn(); openPage("reader"); }
+function applyReaderHighlight() { const it = currentList[readerIndex]; if (!it) return; const q = document.getElementById("readerSearchInput").value || ""; const body = it.text || it.original || ""; document.getElementById("readerText").innerHTML = q ? highlightText(body, q) : esc(body); }
+function clearReaderSearch() { document.getElementById("readerSearchInput").value = ""; applyReaderHighlight(); }
+function stepReader(delta) { const next = readerIndex + delta; if (next >= 0 && next < currentList.length) openReader(next, document.getElementById("readerSearchInput").value || ""); }
+function toggleCurrentFav() { const it = currentList[readerIndex]; if (!it) return; const num = String(it.number || ""); if (favs.has(num)) favs.delete(num); else favs.add(num); localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); updateCounts(); updateFavBtn(); showToast(favs.has(num) ? "محفوظ ہو گیا" : "محفوظ سے ہٹا دیا گیا"); }
+function updateFavBtn() { const it = currentList[readerIndex]; const active = it && favs.has(String(it.number || "")); document.getElementById("readerFavBtn").textContent = active ? "★ محفوظ" : "☆ محفوظ"; }
+function getCurrentShareText() { const it = currentList[readerIndex]; if (!it) return ""; return `${it.title || "کلام"} (#${it.number || ""})\n\n${it.text || it.original || ""}`; }
+function copyCurrentKalam() { const txt = getCurrentShareText(); if (!txt) return; navigator.clipboard?.writeText(txt).then(() => showToast("کاپی ہو گیا")).catch(() => showToast("کاپی نہیں ہو سکا")); }
+function shareCurrentKalam() { const txt = getCurrentShareText(); if (!txt) return; if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: txt }).catch(() => {}); else copyCurrentKalam(); }
+function toggleTheme() { prefs.dark = !prefs.dark; applyPrefs(); savePrefs(); }
+function shareApp() { if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: "دیوانِ فرید ایپ" }).catch(() => {}); }
+function updateCounts() { document.getElementById("subAll").textContent = `${items.length} کلام`; document.getElementById("subFav").textContent = `${favs.size} محفوظ`; }
+async function loadData(showToastFlag = false) {
+  try { const res = await fetch("./data/kalam.json?v=" + Date.now()); const data = await res.json(); items = Array.isArray(data) ? data : (data.items || []); }
+  catch (e) { items = []; }
+  updateCounts();
+  if (showToastFlag) showToast("ڈیٹا ریفریش ہو گیا");
+}
+applyPrefs();
+loadData();
+</script>
+</body>
 </html>
-  
-
-
-  
-    
-    
-
-    
-
-
-
-
