@@ -951,17 +951,45 @@
 
     try { history.replaceState({ page: "home" }, "", ""); } catch (e) {}
 
-    (function bindCapacitorBack() {
-      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-      if (capApp && typeof capApp.addListener === "function") {
-        capApp.addListener("backButton", ({ canGoBack }) => {
-          if (!handleBackNavigation() && !canGoBack) {
-            capApp.minimizeApp?.();
-          }
-        });
-      }
-    })();
+(function bindCapacitorBack() {
+  const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (!capApp || typeof capApp.addListener !== "function") return;
 
-  </script>
-</body>
+  let lastBackPress = 0;
+
+  capApp.addListener("backButton", ({ canGoBack }) => {
+    if (typeof handleBackNavigation === "function" && handleBackNavigation()) {
+      return;
+    }
+
+    if (canGoBack || window.history.length > 1) {
+      window.history.back();
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastBackPress < 2000) {
+      capApp.exitApp();
+    } else {
+      lastBackPress = now;
+      if (typeof showToast === "function") {
+        showToast("Press back again to exit");
+      }
+    }
+  });
+})();
+</script>    
+</body>   
 </html>
+  
+
+
+  
+    
+    
+
+    
+
+
+
+
