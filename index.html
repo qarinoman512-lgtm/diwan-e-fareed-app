@@ -315,7 +315,8 @@ function toggleCurrentFav() { const it = currentList[readerIndex]; if (!it) retu
 function updateFavBtn() { const it = currentList[readerIndex]; const active = it && favs.has(String(it.number || "")); document.getElementById("readerFavBtn").textContent = active ? "★ محفوظ" : "☆ محفوظ"; }
 function getCurrentShareText() { const it = currentList[readerIndex]; if (!it) return ""; return `${it.title || "کلام"} (#${it.number || ""})\n\n${it.text || it.original || ""}`; }
 function copyCurrentKalam() { const txt = getCurrentShareText(); if (!txt) return; navigator.clipboard?.writeText(txt).then(() => showToast("کاپی ہو گیا")).catch(() => showToast("کاپی نہیں ہو سکا")); }
-async function shareCurrentKalam() { const txt = getCurrentShareText(); if (!txt) return; if (navigator.share) { try { await navigator.share({ title: "دیوانِ فرید", text: txt }); } catch (e) {} } }
+async function shareCurrentKalam() { const txt = getCurrentShareText(); if (!txt) return; const capShare = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share; if (capShare && capShare.share) { try { await capShare.share({ title: "دیوانِ فرید", text: txt }); return; } catch (e) {} } if (navigator.share) { try { await navigator.share({ title: "دیوانِ فرید", text: txt }); return; } catch (e) {} } showToast("شیئر دستیاب نہیں"); }
+  
   
 function toggleTheme() { prefs.dark = !prefs.dark; applyPrefs(); savePrefs(); }
 function shareApp() { if (navigator.share) navigator.share({ title: "دیوانِ فرید", text: "دیوانِ فرید ایپ" }).catch(() => {}); }
