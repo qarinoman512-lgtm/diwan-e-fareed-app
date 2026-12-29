@@ -66,6 +66,40 @@ mark { background: var(--hit); color: #111; padding: 0 3px; border-radius: 4px; 
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .empty { text-align: center; color: var(--muted); padding: 40px 14px; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #141c17; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 120; display: none; }
+  
+#page-reader .reader-card {
+  background: #ffffff;
+  color: #1b241e;
+  border-radius: 14px;
+  padding: 18px 16px;
+  margin: 12px auto;
+  max-width: 720px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#page-reader .reader-text {
+  line-height: 2.15;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+#page-reader .reader-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+#page-reader .action-card-btn {
+  flex: 1;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
 </style>
 </head>
 <body>
