@@ -289,6 +289,80 @@ async function loadData(showToastFlag = false) {
 }
 applyPrefs();
 loadData();
+  (function bindSafeBackFinal() {
+  let lastBack = 0;
+
+  function goHomeSafe() {
+    const drawer = document.getElementById("drawer");
+    if (drawer && drawer.classList.contains("open")) {
+      if (typeof toggleDrawer === "function") toggleDrawer(false);
+      return true;
+    }
+    const home = document.getElementById("page-home");
+    if (home && !home.classList.contains("active")) {
+      if (typeof openPage === "function") openPage("home");
+      return true;
+    }
+    return false;
+  }
+
+  function exitAppSafe() {
+    const cap = window.Capacitor;
+    const appPlugin =
+      (cap && cap.Plugins && cap.Plugins.App) ||
+      (window.CapacitorApp) ||
+      null;
+
+    if (appPlugin && typeof appPlugin.exitApp === "function") {
+      appPlugin.exitApp();
+      return;
+    }
+    if (navigator && navigator.app && typeof navigator.app.exitApp === "function") {
+      navigator.app.exitApp();
+      return;
+    }
+    try { window.close(); } catch (e) {}
+  }
+
+  function onBackPressed(ev) {
+    if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+    if (goHomeSafe()) return;
+
+    const now = Date.now();
+    if (now - lastBack < 2000) {
+      exitAppSafe();
+    } else {
+      lastBack = now;
+      if (typeof showToast === "function") {
+        showToast("ایپ بند کرنے کے لیے دوبارہ بیک دبائیں");
+      }
+    }
+  }
+
+  document.addEventListener("backbutton", onBackPressed, false);
+  window.addEventListener("backbutton", onBackPressed, false);
+
+  function attachCapacitorListener() {
+    const appPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+    if (appPlugin && typeof appPlugin.addListener === "function") {
+      if (!window.__dfBackBound) {
+        window.__dfBackBound = true;
+        appPlugin.addListener("backButton", onBackPressed);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  if (!attachCapacitorListener()) {
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries++;
+      if (attachCapacitorListener() || tries >= 20) clearInterval(timer);
+    }, 250);
+  }
+})();
+
 </script>
 </body>
 </html>
