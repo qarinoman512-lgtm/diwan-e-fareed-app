@@ -1,16 +1,456 @@
-[
-  {
-    "number": "1",
-    "badge": "ک",
-    "type": "kafi",
-    "title": "کافی نمبر 1",
-    "text": "پہلا کلام یہاں لکھیں۔"
-  },
-  {
-    "number": "2",
-    "badge": "ک",
-    "type": "kafi",
-    "title": "کافی نمبر 2",
-    "text": "دوسرا کلام یہاں لکھیں۔"
-  }
-]
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دیوانِ فرید — Noman</title>
+  <style>
+    :root {
+      --bg: #0f1411;
+      --card: #161f19;
+      --border: #253329;
+      --text: #eef2ee;
+      --muted: #9bb3a3;
+      --btn: #1e2b22;
+      --accent: #2e7d32;
+      --gold: #d4a017;
+      --hit-bg: rgba(255, 214, 0, 0.22);
+      --hit-color: #ff4d4d;
+      --font-size: 19px;
+    }
+    body.light {
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --border: #cfe0d2;
+      --text: #1c1b18;
+      --muted: #58665b;
+      --btn: #edf4ee;
+      --accent: #1b7a34;
+      --hit-bg: #fff2a6;
+      --hit-color: #c62828;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", sans-serif;
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      text-align: right;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 12px;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .controls, .tabs, .letters, .mode-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn {
+      background: var(--btn);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .letters {
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 4px;
+    }
+    .letters .btn { flex: 0 0 auto; min-width: 36px; text-align: center; }
+    #search {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1.5px solid var(--accent);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      text-align: right;
+      outline: none;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .row-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .row-card.starred { border-color: var(--gold); }
+    .row-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .badge {
+      flex: 0 0 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: bold;
+    }
+    .title { flex: 1; font-size: 16px; line-height: 1.65; }
+    .num { font-size: 13px; color: var(--muted); direction: ltr; }
+    .kalam-text {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: var(--font-size);
+      line-height: 2.2;
+      white-space: pre-line;
+      text-align: center;
+      display: none;
+    }
+    .row-card.open .kalam-text { display: block; }
+    mark.hit {
+      background: var(--hit-bg);
+      color: var(--hit-color);
+      font-weight: bold;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16261b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+    .status { text-align: center; padding: 24px 12px; color: var(--muted); }
+  </style>
+</head>
+<body class="light">
+  <header>
+    <div class="top-bar">
+      <h1>دیوانِ فرید — Noman</h1>
+      <div class="controls">
+        <button class="btn" type="button" onclick="changeFont(-2)">A-</button>
+        <button class="btn" type="button" onclick="changeFont(2)">A+</button>
+        <button class="btn" type="button" id="themeBtn" onclick="toggleTheme()">ڈارک موڈ</button>
+        <label class="btn" for="fileInput">فائل لوڈ</label>
+        <input id="fileInput" type="file" accept=".json,.txt" style="display:none" />
+      </div>
+    </div>
+
+    <input id="search" type="search" placeholder="لفظ، نمبر یا عنوان تلاش کریں (مثلاً مہک)..." />
+
+    <div class="mode-row">
+      <button class="btn active" id="modeAll" type="button" onclick="setScope('all')">سب میں تلاش</button>
+      <button class="btn" id="modeText" type="button" onclick="setScope('text')">صرف متن (Text)</button>
+      <button class="btn" id="modeTitle" type="button" onclick="setScope('title')">صرف عنوان (Title)</button>
+    </div>
+
+    <div class="tabs">
+      <button class="btn active" data-type="all" onclick="setType('all', this)">سب</button>
+      <button class="btn" data-type="kafi" onclick="setType('kafi', this)">کافیاں</button>
+      <button class="btn" data-type="dohra" onclick="setType('dohra', this)">دوہڑے</button>
+      <button class="btn" data-type="starred" onclick="setType('starred', this)">⭐ پسندیدہ</button>
+      <button class="btn" data-type="done" onclick="setType('done', this)">✓ پڑھے ہوئے</button>
+    </div>
+
+    <div class="letters" id="lettersBar"></div>
+
+    <div class="meta-bar">
+      <span id="countInfo">لوڈ ہو رہا ہے...</span>
+      <span id="sourceInfo">ماخذ: data/kalam.json</span>
+    </div>
+  </header>
+
+  <main id="list">
+    <div class="status">کلام لوڈ ہو رہا ہے...</div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const LETTERS = ['سب', 'ا', 'آ', 'ب', 'پ', 'ت', 'ٹ', 'ث', 'ج', 'چ', 'ح', 'خ', 'د', 'ڈ', 'ر', 'ز', 'س', 'ش', 'ص', 'ع', 'غ', 'ف', 'ق', 'ک', 'گ', 'ل', 'م', 'ن', 'و', 'ہ', 'ی'];
+    const listEl = document.getElementById('list');
+    const searchEl = document.getElementById('search');
+    const countInfo = document.getElementById('countInfo');
+    const sourceInfo = document.getElementById('sourceInfo');
+    const themeBtn = document.getElementById('themeBtn');
+    const toastEl = document.getElementById('toast');
+    const lettersBar = document.getElementById('lettersBar');
+
+    let allItems = [];
+    let activeType = 'all';
+    let activeLetter = 'سب';
+    let searchScope = 'all';
+    let fontSize = 19;
+    let starredSet = new Set(JSON.parse(localStorage.getItem('df_starred') || '[]'));
+    let doneSet = new Set(JSON.parse(localStorage.getItem('df_done') || '[]'));
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => toastEl.classList.remove('show'), 1800);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function escapeRegExp(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const re = new RegExp(`(${escapeRegExp(escapeHtml(query))})`, 'gi');
+      return safe.replace(re, '<mark class="hit">$1</mark>');
+    }
+
+    function itemKey(item, idx) {
+      return String(item.number || idx);
+    }
+
+    function buildLetters() {
+      lettersBar.innerHTML = LETTERS.map(ch =>
+        `<button class="btn ${ch === activeLetter ? 'active' : ''}" type="button" onclick="setLetter('${ch}')">${ch}</button>`
+      ).join('');
+    }
+
+    window.setLetter = function(ch) {
+      activeLetter = ch;
+      buildLetters();
+      applyFilters();
+    };
+
+    window.setScope = function(scope) {
+      searchScope = scope;
+      document.getElementById('modeAll').classList.toggle('active', scope === 'all');
+      document.getElementById('modeText').classList.toggle('active', scope === 'text');
+      document.getElementById('modeTitle').classList.toggle('active', scope === 'title');
+      applyFilters();
+    };
+
+    window.changeFont = function(delta) {
+      fontSize = Math.max(14, Math.min(36, fontSize + delta));
+      document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+      showToast(`فونٹ سائز: ${fontSize}px`);
+    };
+
+    window.toggleTheme = function() {
+      document.body.classList.toggle('light');
+      themeBtn.textContent = document.body.classList.contains('light') ? 'ڈارک موڈ' : 'لائٹ موڈ';
+    };
+
+    window.setType = function(type, btn) {
+      activeType = type;
+      document.querySelectorAll('.tabs .btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    };
+
+    window.toggleCard = function(el) {
+      el.closest('.row-card').classList.toggle('open');
+    };
+
+    window.toggleStar = function(key) {
+      if (starredSet.has(key)) starredSet.delete(key);
+      else starredSet.add(key);
+      localStorage.setItem('df_starred', JSON.stringify([...starredSet]));
+      showToast(starredSet.has(key) ? 'پسندیدہ میں شامل' : 'نشان ہٹا دیا گیا');
+      applyFilters();
+    };
+
+    window.toggleDone = function(key) {
+      if (doneSet.has(key)) doneSet.delete(key);
+      else doneSet.add(key);
+      localStorage.setItem('df_done', JSON.stringify([...doneSet]));
+      showToast(doneSet.has(key) ? 'پڑھے ہوئے میں شامل' : 'نشان ہٹا دیا گیا');
+      applyFilters();
+    };
+
+    window.copyKalam = async function(idx) {
+      const item = allItems[idx];
+      if (!item) return;
+      const content = `${item.title || ''}\n\n${item.text || ''}`.trim();
+      try {
+        await navigator.clipboard.writeText(content);
+        showToast('کاپی ہو گیا');
+      } catch {
+        showToast('کاپی نہیں ہو سکا');
+      }
+    };
+
+    window.shareKalam = async function(idx) {
+      const item = allItems[idx];
+      if (!item) return;
+      const content = `${item.title || ''}\n\n${item.text || ''}`.trim();
+      if (navigator.share) {
+        try { await navigator.share({ title: item.title || 'دیوانِ فرید', text: content }); } catch {}
+      } else {
+        copyKalam(idx);
+      }
+    };
+
+    function applyFilters() {
+      const q = searchEl.value.trim();
+      const qLow = q.toLowerCase();
+
+      const filtered = allItems
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item, idx }) => {
+          const key = itemKey(item, idx);
+          const type = (item.type || '').toLowerCase();
+          const title = String(item.title || '');
+          const text = String(item.text || '');
+          const num = String(item.number || '');
+
+          if (activeType === 'kafi' && type === 'dohra') return false;
+          if (activeType === 'dohra' && type !== 'dohra') return false;
+          if (activeType === 'starred' && !starredSet.has(key)) return false;
+          if (activeType === 'done' && !doneSet.has(key)) return false;
+
+          if (activeLetter !== 'سب') {
+            const firstChar = title.trim().charAt(0);
+            if (firstChar !== activeLetter) return false;
+          }
+
+          if (!qLow) return true;
+          if (searchScope === 'text') return text.toLowerCase().includes(qLow);
+          if (searchScope === 'title') return title.toLowerCase().includes(qLow) || num.toLowerCase().includes(qLow);
+          return title.toLowerCase().includes(qLow) || text.toLowerCase().includes(qLow) || num.toLowerCase().includes(qLow);
+        });
+
+      countInfo.textContent = `دکھائے گئے: ${filtered.length} / کل: ${allItems.length}`;
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="status">کوئی کلام نہیں ملا۔</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(({ item, idx }) => {
+        const key = itemKey(item, idx);
+        const isStar = starredSet.has(key);
+        const isDone = doneSet.has(key);
+        const title = item.title || 'بے عنوان';
+        const badge = item.badge || (item.type === 'dohra' ? 'د' : 'ک');
+        const num = item.number ? `#${item.number}` : `#${idx + 1}`;
+        const titleHtml = (searchScope !== 'text') ? highlightText(title, q) : escapeHtml(title);
+        const textHtml = (searchScope !== 'title') ? highlightText(item.text || '', q) : escapeHtml(item.text || '');
+
+        return `
+          <article class="row-card open ${isStar ? 'starred' : ''}">
+            <div class="row-top" onclick="toggleCard(this)">
+              <div class="badge">${escapeHtml(badge)}</div>
+              <div class="title">${titleHtml}</div>
+              <div class="num">${escapeHtml(num)}</div>
+            </div>
+            <div class="kalam-text">${textHtml}</div>
+            <div class="actions">
+              <button class="btn ${isStar ? 'active' : ''}" type="button" onclick="toggleStar('${escapeHtml(key)}')">⭐ پسندیدہ</button>
+              <button class="btn ${isDone ? 'active' : ''}" type="button" onclick="toggleDone('${escapeHtml(key)}')">✓ ٹک</button>
+              <button class="btn" type="button" onclick="copyKalam(${idx})">📋 کاپی</button>
+              <button class="btn" type="button" onclick="shareKalam(${idx})">↗ شیئر</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const raw = await file.text();
+      if (file.name.endsWith('.json')) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          allItems = parsed;
+          sourceInfo.textContent = `فائل: ${file.name}`;
+          applyFilters();
+          showToast(`${allItems.length} آئٹمز لوڈ ہو گئے`);
+        }
+      } else {
+        const blocks = raw.split(/\n\s*\n+/).map((b, i) => ({
+          number: String(i + 1),
+          badge: 'ک',
+          title: b.split('\n')[0].slice(0, 45) || `کلام ${i + 1}`,
+          text: b.trim()
+        })).filter(x => x.text);
+        allItems = blocks;
+        sourceInfo.textContent = `ٹیکسٹ: ${file.name}`;
+        applyFilters();
+        showToast(`${allItems.length} حصے لوڈ ہو گئے`);
+      }
+    });
+
+    searchEl.addEventListener('input', applyFilters);
+    buildLetters();
+
+    fetch('./data/kalam.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Network error');
+        return res.json();
+      })
+      .then(data => {
+        allItems = Array.isArray(data) ? data : [];
+        applyFilters();
+      })
+      .catch(() => {
+        allItems = [];
+        countInfo.textContent = 'کل: 0';
+        listEl.innerHTML = '<div class="status">data/kalam.json نہیں ملا۔ اوپر "فائل لوڈ" سے اپنی .json یا .txt فائل منتخب کریں۔</div>';
+      });
+  </script>
+</body>
+</html>
