@@ -126,7 +126,7 @@
     }
 
     /* Pages */
-    .page { display: none; padding: 14px; padding-bottom: 40px; }
+    .page { display: none; padding: 14px; padding-bottom: 42px; }
     .page.active { display: block; }
 
     /* Home Grid */
@@ -163,11 +163,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 8px 12px;
+      padding: 6px 10px;
       margin-bottom: 10px;
+      min-width: 0;
     }
     .inline-search input {
       flex: 1;
+      min-width: 0;
       border: none;
       outline: none;
       background: transparent;
@@ -175,13 +177,15 @@
       font-size: 15px;
     }
     .clear-btn {
-      border: none;
+      border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      border-radius: 999px;
-      padding: 4px 10px;
+      border-radius: 10px;
+      padding: 5px 10px;
       font-size: 12px;
       cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     /* Single-line Alphabet Strip */
@@ -264,7 +268,7 @@
     .kalam-main { flex: 1; min-width: 0; }
     .kalam-title { font-size: 17px; font-weight: bold; line-height: 1.7; }
     .kalam-snippet { font-size: 13px; color: var(--muted); line-height: 1.7; margin-top: 2px; }
-    .kalam-num { font-size: 12px; color: var(--muted); }
+    .kalam-num { font-size: 12px; color: var(--muted); flex-shrink: 0; }
 
     /* Search Page */
     .search-box {
@@ -390,11 +394,18 @@
     .slider-row input[type="range"] { flex: 1; accent-color: var(--green); }
     .color-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-top: 12px;
       font-size: 14px;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
     .empty { text-align: center; color: var(--muted); padding: 40px 14px; }
     .toast {
@@ -425,6 +436,7 @@
       <button class="drawer-item" onclick="openPage('search')">🔍 تلاش (لفظ / نمبر)</button>
       <button class="drawer-item" onclick="openFavs()">⭐ محفوظ کلام</button>
       <button class="drawer-item" onclick="openPage('settings')">⚙️ سیٹنگز</button>
+      <button class="drawer-item" onclick="openPage('about')">ℹ️ ماخذ و پرائیویسی</button>
       <button class="drawer-item" onclick="shareApp()">📤 شیئر کریں</button>
     </div>
   </aside>
@@ -449,7 +461,7 @@
       <div class="tile" onclick="openList('kafi')">
         <div class="tile-icon">🎶</div>
         <div class="tile-title">کافیاں</div>
-        <div class="tile-sub" id="subKafi">مکمل دیوان</div>
+        <div class="tile-sub">مکمل مجموعہ</div>
       </div>
       <div class="tile" onclick="openPage('search')">
         <div class="tile-icon">🔍</div>
@@ -459,7 +471,7 @@
       <div class="tile" onclick="openFavs()">
         <div class="tile-icon">⭐</div>
         <div class="tile-title">محفوظ</div>
-        <div class="tile-sub" id="subFav">پسندیدہ کلام</div>
+        <div class="tile-sub" id="subFav">0 محفوظ</div>
       </div>
     </div>
   </section>
@@ -537,6 +549,14 @@
       </div>
     </div>
 
+    <div class="settings-box switch-row">
+      <div>
+        <div style="font-weight:bold;">اسکرین آن رکھیں (Keep Awake)</div>
+        <div style="font-size:12px;color:var(--muted);">مطالعہ کے دوران ڈسپلے بند نہ ہو</div>
+      </div>
+      <input type="checkbox" id="wakeLockToggle" onchange="toggleWakeLock(this.checked)" />
+    </div>
+
     <div class="kalam-item" onclick="toggleTheme()">
       <div class="kalam-badge">🌓</div>
       <div class="kalam-main">
@@ -553,16 +573,26 @@
     </div>
   </section>
 
+  <!-- ABOUT PAGE -->
+  <section class="page" id="page-about">
+    <div class="settings-box">
+      <div style="font-size:18px;font-weight:bold;color:var(--green);margin-bottom:8px;">دیوانِ فرید</div>
+      <div style="font-size:14px;line-height:2;">
+        یہ ایپ حضرت خواجہ غلام فریدؒ کے کلام کے مطالعے کے لیے تیار کی گئی ہے۔ محفوظ کردہ فہرست اور سیٹنگز صرف آپ کے فون میں مقامی طور پر محفوظ رہتی ہیں؛ کوئی ذاتی ڈیٹا سرور پر نہیں بھیجا جاتا۔
+      </div>
+    </div>
+  </section>
+
   <div class="toast" id="toast"></div>
 
   <script>
     const ALPHABET = ["سب","ا","آ","ب","پ","ت","ٹ","ث","ج","چ","ح","خ","د","ڈ","ذ","ر","ڑ","ز","ژ","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ک","گ","ل","م","ن","و","ہ","ی","ے"];
     const FAV_KEY = "df_favs_v3";
-    const PREF_KEY = "df_prefs_v1";
-    let items = [], currentList = [], readerIndex = 0;
+    const PREF_KEY = "df_prefs_v2";
+    let items = [], currentList = [], readerIndex = 0, wakeSentinel = null;
     let listType = "all", listLetter = "سب";
     let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
-    let prefs = Object.assign({ fontSize: 23, readerBg: "", readerColor: "", dark: false }, JSON.parse(localStorage.getItem(PREF_KEY) || "{}"));
+    let prefs = Object.assign({ fontSize: 23, readerBg: "", readerColor: "", dark: false, keepAwake: false }, JSON.parse(localStorage.getItem(PREF_KEY) || "{}"));
 
     const norm = s => (s || "").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ۃ/g, "ہ").replace(/ئ/g, "ی").trim();
     const esc = s => (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -575,9 +605,7 @@
       showToast._tm = setTimeout(() => { t.style.display = "none"; }, 1800);
     }
 
-    function savePrefs() {
-      localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
-    }
+    function savePrefs() { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); }
 
     function applyPrefs() {
       document.body.classList.toggle("dark", !!prefs.dark);
@@ -593,6 +621,28 @@
       document.documentElement.style.setProperty("--reader-color", color);
       document.getElementById("bgColorPicker").value = bg;
       document.getElementById("textColorPicker").value = color;
+      document.getElementById("wakeLockToggle").checked = !!prefs.keepAwake;
+    }
+
+    async function toggleWakeLock(enabled) {
+      prefs.keepAwake = !!enabled;
+      savePrefs();
+      if (!("wakeLock" in navigator)) {
+        showToast(enabled ? "اس ڈیوائس میں سیٹنگ محفوظ ہو گئی" : "بند کر دیا گیا");
+        return;
+      }
+      try {
+        if (enabled) {
+          wakeSentinel = await navigator.wakeLock.request("screen");
+          showToast("اسکرین آن رہے گی");
+        } else if (wakeSentinel) {
+          await wakeSentinel.release();
+          wakeSentinel = null;
+          showToast("اسکرین لاک بحال");
+        }
+      } catch (e) {
+        showToast("سیٹنگ محفوظ ہو گئی");
+      }
     }
 
     function setFontSize(val) {
@@ -601,9 +651,7 @@
       savePrefs();
     }
 
-    function changeFont(d) {
-      setFontSize(prefs.fontSize + d);
-    }
+    function changeFont(d) { setFontSize(prefs.fontSize + d); }
 
     function updateReaderColors() {
       prefs.readerBg = document.getElementById("bgColorPicker").value;
@@ -629,7 +677,7 @@
       toggleDrawer(false);
       document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
       document.getElementById("page-" + name).classList.add("active");
-      const titles = { home: "دیوانِ فرید", list: "فہرستِ کلام", search: "تلاش", reader: "مطالعہ", settings: "سیٹنگز" };
+      const titles = { home: "دیوانِ فرید", list: "فہرستِ کلام", search: "تلاش", reader: "مطالعہ", settings: "سیٹنگز", about: "ماخذ و پرائیویسی" };
       document.getElementById("pageTitle").textContent = titles[name] || "دیوانِ فرید";
       const actionBtn = document.getElementById("topActionBtn");
       if (name === "home") {
@@ -820,7 +868,6 @@
 
     function updateCounts() {
       document.getElementById("subAll").textContent = `${items.length} کلام`;
-      document.getElementById("subKafi").textContent = `${items.length} کلام`;
       document.getElementById("subFav").textContent = `${favs.size} محفوظ`;
     }
 
