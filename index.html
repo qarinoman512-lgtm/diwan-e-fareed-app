@@ -952,6 +952,50 @@
     try { history.replaceState({ page: "home" }, "", ""); } catch (e) {}
 
 (function bindCapacitorBack() {
+  const capApp =
+    (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) ||
+    window.App;
+  if (!capApp || typeof capApp.addListener !== "function") return;
+
+  let lastBackPress = 0;
+
+  capApp.addListener("backButton", ({ canGoBack }) => {
+    if (typeof handleBackNavigation === "function" && handleBackNavigation()) {
+      return;
+    }
+
+    const activePage = document.querySelector(".page.active");
+    const pageId = activePage ? activePage.id : "";
+    const isHome = !pageId || pageId === "page-home" || pageId === "home";
+
+    if (isHome && typeof navHistory !== "undefined" && Array.isArray(navHistory)) {
+      navHistory.length = 0;
+      navHistory.push("home");
+    }
+
+    const noInnerHistory =
+      typeof navHistory === "undefined" || !Array.isArray(navHistory) || navHistory.length <= 1;
+
+    if (!isHome || !noInnerHistory) {
+      if (canGoBack) {
+        window.history.back();
+      }
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastBackPress < 2500) {
+      lastBackPress = 0;
+      capApp.exitApp();
+    } else {
+      lastBackPress = now;
+      if (typeof showToast === "function") {
+        showToast("بند کرنے کے لیے دوبارہ بیک دبائیں");
+      }
+    }
+  });
+})();
+
   const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (!capApp || typeof capApp.addListener !== "function") return;
 
