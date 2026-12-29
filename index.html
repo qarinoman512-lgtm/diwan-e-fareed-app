@@ -882,7 +882,86 @@
     }
 
     applyPrefs();
-    loadData();
+    loadData();   
+    let navHistory = ["home"];
+    let isPopping = false;
+
+    function openPage(name, fromPop = false) {
+      const wasDrawerOpen = document.getElementById("drawer").classList.contains("open");
+      toggleDrawer(false);
+      if (wasDrawerOpen && fromPop) {
+        try { history.pushState({ page: name }, "", ""); } catch (e) {}
+        return;
+      }
+
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + name).classList.add("active");
+      const titles = {
+        home: "دیوانِ فرید",
+        list: "فہرستِ کلام",
+        search: "تلاش",
+        reader: "مطالعہ",
+        settings: "سیٹنگز",
+        about: "ماخذ و پرائیویسی"
+      };
+      document.getElementById("pageTitle").textContent = titles[name] || "دیوانِ فرید";
+      const actionBtn = document.getElementById("topActionBtn");
+      if (name === "home") {
+        actionBtn.textContent = "🔍";
+        actionBtn.onclick = () => openPage("search");
+      } else {
+        actionBtn.textContent = "🏠";
+        actionBtn.onclick = () => openPage("home");
+      }
+
+      if (!fromPop) {
+        if (navHistory[navHistory.length - 1] !== name) navHistory.push(name);
+        try { history.pushState({ page: name }, "", ""); } catch (e) {}
+      }
+    }
+
+    function handleBackNavigation() {
+      const drawer = document.getElementById("drawer");
+      if (drawer && drawer.classList.contains("open")) {
+        toggleDrawer(false);
+        return true;
+      }
+      if (navHistory.length > 1) {
+        navHistory.pop();
+        const prev = navHistory[navHistory.length - 1] || "home";
+        openPage(prev, true);
+        return true;
+      }
+      const activePage = document.querySelector(".page.active");
+      if (activePage && activePage.id !== "page-home") {
+        openPage("home", true);
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener("popstate", () => {
+      isPopping = true;
+      const handled = handleBackNavigation();
+      if (!handled) {
+        try { history.pushState({ page: "home" }, "", ""); } catch (e) {}
+      }
+      isPopping = false;
+    });
+
+    try { history.replaceState({ page: "home" }, "", ""); } catch (e) {}
+
+    (function bindCapacitorBack() {
+      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (capApp && typeof capApp.addListener === "function") {
+        capApp.addListener("backButton", ({ canGoBack }) => {
+          if (!handleBackNavigation() && !canGoBack) {
+            capApp.minimizeApp?.();
+          }
+        });
+      }
+    })();
+
   </script>
 </body>
 </html>
