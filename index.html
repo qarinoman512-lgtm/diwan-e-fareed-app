@@ -1,12 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ur" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>دیوانِ فرید</title>
-  </head>
-  <body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دیوانِ فرید — Noman</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f5f3ee;
+      color: #1c1b18;
+    }
+    header {
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.5;
+    }
+    #search {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #cfc9bc;
+      border-radius: 10px;
+      background: #fff;
+      outline: none;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2ddd2;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #2b4c3f;
+      line-height: 1.5;
+    }
+    .card p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 2;
+      white-space: pre-line;
+    }
+    .status {
+      text-align: center;
+      padding: 24px 12px;
+      color: #555;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
     <h1>دیوانِ فرید — Noman</h1>
-    <p>کلام کا ڈیٹا بیس جلد شامل کیا جا رہا ہے۔</p>
-  </body>
+    <input id="search" type="search" placeholder="کلام یا عنوان تلاش کریں..." />
+  </header>
+
+  <main id="list">
+    <div class="status">کلام لوڈ ہو رہا ہے...</div>
+  </main>
+
+  <script>
+    const listEl = document.getElementById('list');
+    const searchEl = document.getElementById('search');
+    let allItems = [];
+
+    function renderCards(items) {
+      if (!items.length) {
+        listEl.innerHTML = '<div class="status">کوئی کلام نہیں ملا۔</div>';
+        return;
+      }
+      listEl.innerHTML = items.map(item => `
+        <article class="card">
+          <h3>${item.title || 'بے عنوان'}</h3>
+          <p>${item.text || ''}</p>
+        </article>
+      `).join('');
+    }
+
+    fetch('./data/kalam.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Network error');
+        return res.json();
+      })
+      .then(data => {
+        allItems = Array.isArray(data) ? data : [];
+        renderCards(allItems);
+      })
+      .catch(() => {
+        listEl.innerHTML = '<div class="status">ڈیٹا لوڈ نہیں ہو سکا۔ براہِ مہربانی data/kalam.json چیک کریں۔</div>';
+      });
+
+    searchEl.addEventListener('input', () => {
+      const q = searchEl.value.trim().toLowerCase();
+      if (!q) {
+        renderCards(allItems);
+        return;
+      }
+      const filtered = allItems.filter(item =>
+        (item.title && item.title.toLowerCase().includes(q)) ||
+        (item.text && item.text.toLowerCase().includes(q))
+      );
+      renderCards(filtered);
+    });
+  </script>
+</body>
 </html>
