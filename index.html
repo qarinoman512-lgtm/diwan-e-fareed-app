@@ -362,7 +362,16 @@ loadData();
     }, 250);
   }
 })();
-
+(function revealAppSmoothly() {
+  const app = document.getElementById("page-home")?.parentElement || document.body;
+  const show = () => app.classList.add("is-ready");
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(show), { once: true });
+  } else {
+    requestAnimationFrame(show);
+  }
+})();
+  
 </script>
 </body>
 </html>
