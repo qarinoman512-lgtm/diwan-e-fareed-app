@@ -489,7 +489,61 @@ loadData();
     lastY = y;
   }, { passive: true });
 })();
-  
+  // زوم والے بٹن خود بن جائیں گے
+(function() {
+  let s = 23;
+  function makeBtns() {
+    let reader = document.getElementById("page-reader");
+    if (!reader) return;
+    if (document.getElementById("zoomBar")) return;
+    let bar = document.createElement("div");
+    bar.id = "zoomBar";
+    bar.style.cssText = "display:flex;justify-content:center;gap:10px;padding:8px;background:#f5f5f5;";
+    bar.innerHTML = '<button id="zoomMinus" style="font-size:22px;padding:4px 16px;border-radius:50%;">-</button><span id="zoomLevel" style="font-weight:bold;">100%</span><button id="zoomPlus" style="font-size:22px;padding:4px 14px;border-radius:50%;">+</button><span>زوم</span>';
+    reader.prepend(bar);
+    document.getElementById("zoomPlus").onclick = function() {
+      s = s + 2;
+      document.documentElement.style.setProperty('--reader-size', s + 'px');
+      document.getElementById("zoomLevel").innerText = Math.round((s/23)*100) + "%";
+    };
+    document.getElementById("zoomMinus").onclick = function() {
+      s = s - 2;
+      document.documentElement.style.setProperty('--reader-size', s + 'px');
+      document.getElementById("zoomLevel").innerText = Math.round((s/23)*100) + "%";
+    };
+  }
+  setInterval(makeBtns, 1000);
+})();
+  // Share button ka asli fix
+(function() {
+  function fixShare() {
+    let btns = document.querySelectorAll('button, a');
+    btns.forEach(function(btn) {
+      let txt = (btn.innerText || "").toLowerCase();
+      if (txt.includes("share") || txt.includes("شیئر") || txt.includes("شئیر")) {
+        if (btn.dataset.fixed) return;
+        btn.dataset.fixed = "1";
+        btn.onclick = function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          let title = document.title || "دیوان فرید";
+          let text = document.querySelector('.kalam-text')?.innerText || document.querySelector('#page-reader')?.innerText || title;
+          let url = location.href;
+          if (navigator.share) {
+            navigator.share({ title: title, text: text.substring(0, 200), url: url });
+          } else {
+            navigator.clipboard.writeText(url).then(function(){
+              alert("Link Copy ho gaya hai, ab WhatsApp me paste kar do");
+            });
+          }
+        };
+      }
+    });
+  }
+  setInterval(fixShare, 1000);
+})();
+
+
 </script>
 </body>
 </html>
