@@ -2,7 +2,8 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  
 <title>دیوانِ فرید</title>
 <style>
 :root { --green: #1b7a3d; --green-dark: #12562a; --bg: #eef2ef; --surface: #ffffff; --text: #18201b; --muted: #5d6d63; --border: #d7e0da; --hit: #ffd54f; --reader-size: 23px; --reader-bg: var(--surface); --reader-color: var(--text); }
@@ -104,9 +105,35 @@ mark { background: var(--hit); color: #111; padding: 0 3px; border-radius: 4px; 
   border-radius: 8px;
   padding: 8px 10px;
 }
-body.reader-immersive .topbar { display: none; }
-body.reader-immersive { padding-top: 0 !important; background: #ffffff; }
-#page-reader, #page-reader .reader-card, #page-reader .reader-text { touch-action: pinch-zoom pan-y; }
+.topbar {
+  transition: transform 0.2s ease;
+}
+
+body.reader-immersive .topbar {
+  display: flex !important;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+body.reader-immersive {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+@media (orientation: landscape) {
+  #page-reader,
+  #page-reader .reader-card,
+  #page-reader .reader-text {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-radius: 0 !important;
+  }
+}
+  
+
+
   
 </style>
 </head>
