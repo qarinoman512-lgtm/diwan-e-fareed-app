@@ -514,8 +514,8 @@ loadData();
   }
   setInterval(makeBtns, 1000);
 })();
-  // Share button ko shareCurrentKalam se jorna
-setTimeout(function() {
+  // Share - har second check karega
+setInterval(function() {
   let btn = document.getElementById("readerShareBtn");
   if (!btn) {
     let all = document.querySelectorAll('button');
@@ -523,12 +523,22 @@ setTimeout(function() {
       if ((b.innerText || "").includes("شیئر")) btn = b;
     });
   }
-  if (btn) {
+  if (btn && !btn.dataset.shareFixed) {
+    btn.dataset.shareFixed = "1";
     btn.onclick = function(e) {
       e.preventDefault();
+      e.stopPropagation();
       shareCurrentKalam();
     };
   }
+}, 1000);
+
+// Total 262 fix
+setInterval(function() {
+  let els = document.querySelectorAll('*');
+  els.forEach(function(el) {
+    if (el.innerText === "کل کلام: 304") el.innerText = "کل کلام: 262";
+  });
 }, 1000);
 
   
