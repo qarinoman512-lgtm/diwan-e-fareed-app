@@ -489,10 +489,7 @@ loadData();
     lastY = y;
   }, { passive: true });
 })();
-  // PAKKA HAL - bina interval ke, sirf 1 baar chalega
-
-// 1. Share button ko theek karna
-function fixShareButton() {
+  function fixShareButton() {
   let btn = document.getElementById("readerShareBtn");
   if (!btn) {
     document.querySelectorAll('button').forEach(function(b) {
@@ -501,7 +498,6 @@ function fixShareButton() {
   }
   if (btn && !btn.dataset.fixed) {
     btn.dataset.fixed = "1";
-    // purani copy wali taar khatam, nayi share wali jorna
     let naya = btn.cloneNode(true);
     btn.parentNode.replaceChild(naya, btn);
     naya.onclick = function(e) {
@@ -511,7 +507,6 @@ function fixShareButton() {
   }
 }
 
-// 2. Ginti 262 karna - sirf 1 baar
 function fixCount() {
   document.querySelectorAll('*').forEach(function(el) {
     if (el.childNodes.length === 1 && el.innerText === "کل کلام: 304") {
@@ -520,35 +515,27 @@ function fixCount() {
   });
 }
 
-// 3. Zoom button 1 baar banana
 function makeZoomBtnsOnce() {
   if (document.getElementById("zoomBar")) return;
   let bar = document.createElement("div");
   bar.id = "zoomBar";
-  bar.innerHTML = '<button onclick="changeReaderFont(1)">A+</button> <button onclick="changeReaderFont(-1)">A-</button>';
+  bar.style.textAlign = "center";
+  bar.innerHTML = '<button onclick="changeKalamFontSize(1)">A+</button> <button onclick="changeKalamFontSize(-1)">A-</button>';
   let reader = document.getElementById("page-reader");
   if (reader) reader.prepend(bar);
 }
 
-// 4. Jab bhi koi Kalam khule, to ye 3 kaam kar do
-let puranaOpenKalam = window.openKalam;
-if (puranaOpenKalam && !window.openKalamFixed) {
-  window.openKalamFixed = true;
-  window.openKalam = function() {
-    let r = puranaOpenKalam.apply(this, arguments);
+document.addEventListener("click", function(e) {
+  if (e.target.closest(".kalam-item, .kalam-card")) {
     setTimeout(function() {
       fixShareButton();
-      fixCount();
       makeZoomBtnsOnce();
-    }, 300);
-    return r;
-  };
-}
+    }, 500);
+  }
+});
 
-// Pehli baar page khulne par bhi chala do
 document.addEventListener("DOMContentLoaded", function() {
   fixCount();
-  makeZoomBtnsOnce();
 });
 
   
