@@ -514,34 +514,24 @@ loadData();
   }
   setInterval(makeBtns, 1000);
 })();
-  // Share button ka asli fix
-(function() {
-  function fixShare() {
-    let btns = document.querySelectorAll('button, a');
-    btns.forEach(function(btn) {
-      let txt = (btn.innerText || "").toLowerCase();
-      if (txt.includes("share") || txt.includes("شیئر") || txt.includes("شئیر")) {
-        if (btn.dataset.fixed) return;
-        btn.dataset.fixed = "1";
-        btn.onclick = function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          let title = document.title || "دیوان فرید";
-          let text = document.querySelector('.kalam-text')?.innerText || document.querySelector('#page-reader')?.innerText || title;
-          let url = location.href;
-          if (navigator.share) {
-            navigator.share({ title: title, text: text.substring(0, 200), url: url });
-          } else {
-            navigator.clipboard.writeText(url).then(function(){
-              alert("Link Copy ho gaya hai, ab WhatsApp me paste kar do");
-            });
-          }
-        };
-      }
+  // Share button ko shareCurrentKalam se jorna
+setTimeout(function() {
+  let btn = document.getElementById("readerShareBtn");
+  if (!btn) {
+    let all = document.querySelectorAll('button');
+    all.forEach(function(b) {
+      if ((b.innerText || "").includes("شیئر")) btn = b;
     });
   }
-  setInterval(fixShare, 1000);
-})();
+  if (btn) {
+    btn.onclick = function(e) {
+      e.preventDefault();
+      shareCurrentKalam();
+    };
+  }
+}, 1000);
+
+  
 
 
 </script>
