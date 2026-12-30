@@ -104,7 +104,10 @@ mark { background: var(--hit); color: #111; padding: 0 3px; border-radius: 4px; 
   border-radius: 8px;
   padding: 8px 10px;
 }
-
+body.reader-immersive .topbar { display: none; }
+body.reader-immersive { padding-top: 0 !important; background: #ffffff; }
+#page-reader, #page-reader .reader-card, #page-reader .reader-text { touch-action: pinch-zoom pan-y; }
+  
 </style>
 </head>
 <body>
@@ -413,6 +416,19 @@ loadData();
   } else {
     requestAnimationFrame(show);
   }
+})();
+(function () {
+  const r = document.getElementById("page-reader");
+  if (r && !r.dataset.tapBound) {
+    r.dataset.tapBound = "1";
+    r.addEventListener("click", (e) => {
+      if (e.target.closest("button, a, input, .reader-actions, .reader-nav")) return;
+      document.body.classList.toggle("reader-immersive");
+    });
+  }
+  document.addEventListener("backbutton", () => {
+    document.body.classList.remove("reader-immersive");
+  }, true);
 })();
   
 </script>
