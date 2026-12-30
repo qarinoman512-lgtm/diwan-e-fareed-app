@@ -489,57 +489,67 @@ loadData();
     lastY = y;
   }, { passive: true });
 })();
-  // زوم والے بٹن خود بن جائیں گے
-(function() {
-  let s = 23;
-  function makeBtns() {
-    let reader = document.getElementById("page-reader");
-    if (!reader) return;
-    if (document.getElementById("zoomBar")) return;
-    let bar = document.createElement("div");
-    bar.id = "zoomBar";
-    bar.style.cssText = "display:flex;justify-content:center;gap:10px;padding:8px;background:#f5f5f5;";
-    bar.innerHTML = '<button id="zoomMinus" style="font-size:22px;padding:4px 16px;border-radius:50%;">-</button><span id="zoomLevel" style="font-weight:bold;">100%</span><button id="zoomPlus" style="font-size:22px;padding:4px 14px;border-radius:50%;">+</button><span>زوم</span>';
-    reader.prepend(bar);
-    document.getElementById("zoomPlus").onclick = function() {
-      s = s + 2;
-      document.documentElement.style.setProperty('--reader-size', s + 'px');
-      document.getElementById("zoomLevel").innerText = Math.round((s/23)*100) + "%";
-    };
-    document.getElementById("zoomMinus").onclick = function() {
-      s = s - 2;
-      document.documentElement.style.setProperty('--reader-size', s + 'px');
-      document.getElementById("zoomLevel").innerText = Math.round((s/23)*100) + "%";
-    };
-  }
-  setInterval(makeBtns, 1000);
-})();
-  // Share - har second check karega
-setInterval(function() {
+  // PAKKA HAL - bina interval ke, sirf 1 baar chalega
+
+// 1. Share button ko theek karna
+function fixShareButton() {
   let btn = document.getElementById("readerShareBtn");
   if (!btn) {
-    let all = document.querySelectorAll('button');
-    all.forEach(function(b) {
+    document.querySelectorAll('button').forEach(function(b) {
       if ((b.innerText || "").includes("شیئر")) btn = b;
     });
   }
-  if (btn && !btn.dataset.shareFixed) {
-    btn.dataset.shareFixed = "1";
-    btn.onclick = function(e) {
+  if (btn && !btn.dataset.fixed) {
+    btn.dataset.fixed = "1";
+    // purani copy wali taar khatam, nayi share wali jorna
+    let naya = btn.cloneNode(true);
+    btn.parentNode.replaceChild(naya, btn);
+    naya.onclick = function(e) {
       e.preventDefault();
-      e.stopPropagation();
       shareCurrentKalam();
     };
   }
-}, 1000);
+}
 
-// Total 262 fix
-setInterval(function() {
-  let els = document.querySelectorAll('*');
-  els.forEach(function(el) {
-    if (el.innerText === "کل کلام: 304") el.innerText = "کل کلام: 262";
+// 2. Ginti 262 karna - sirf 1 baar
+function fixCount() {
+  document.querySelectorAll('*').forEach(function(el) {
+    if (el.childNodes.length === 1 && el.innerText === "کل کلام: 304") {
+      el.innerText = "کل کلام: 262";
+    }
   });
-}, 1000);
+}
+
+// 3. Zoom button 1 baar banana
+function makeZoomBtnsOnce() {
+  if (document.getElementById("zoomBar")) return;
+  let bar = document.createElement("div");
+  bar.id = "zoomBar";
+  bar.innerHTML = '<button onclick="changeReaderFont(1)">A+</button> <button onclick="changeReaderFont(-1)">A-</button>';
+  let reader = document.getElementById("page-reader");
+  if (reader) reader.prepend(bar);
+}
+
+// 4. Jab bhi koi Kalam khule, to ye 3 kaam kar do
+let puranaOpenKalam = window.openKalam;
+if (puranaOpenKalam && !window.openKalamFixed) {
+  window.openKalamFixed = true;
+  window.openKalam = function() {
+    let r = puranaOpenKalam.apply(this, arguments);
+    setTimeout(function() {
+      fixShareButton();
+      fixCount();
+      makeZoomBtnsOnce();
+    }, 300);
+    return r;
+  };
+}
+
+// Pehli baar page khulne par bhi chala do
+document.addEventListener("DOMContentLoaded", function() {
+  fixCount();
+  makeZoomBtnsOnce();
+});
 
   
 
