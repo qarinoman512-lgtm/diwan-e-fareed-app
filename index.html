@@ -209,6 +209,50 @@
 </style>
 </head>
 <body>
+  <div id="diwan-splash" style="
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #0c3b1e 0%, #05160c 100%);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+">
+  <img
+    src="file_00000000b1089211b6af5f69e823f1da.png"
+    alt="دیوان فرید"
+    style="
+      width: 170px;
+      height: 170px;
+      border-radius: 34px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      object-fit: cover;
+    "
+  />
+  <div style="
+    margin-top: 16px;
+    color: #f3d27a;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  ">
+    دیوان فرید
+  </div>
+</div>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      var splash = document.getElementById("diwan-splash");
+      if (!splash) return;
+      splash.style.opacity = "0";
+      splash.style.visibility = "hidden";
+      setTimeout(function () { splash.remove(); }, 500);
+    }, 1800);
+  });
+</script>
+
 <div class="backdrop" id="backdrop" onclick="toggleDrawer(false)"></div>
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
