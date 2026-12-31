@@ -23,7 +23,8 @@ jobs:
       - name: Prepare web assets
         run: |
           mkdir -p www
-          cp -r data manifest.json index.html www/ 2>/dev/null || true
+          
+          cp -r data manifest.json index.html diwan-icon-512.png www/ 2>/dev/null || true
 
       - name: Initialize Capacitor Android
         run: |
@@ -36,7 +37,11 @@ jobs:
 
           
           npx cap add android
-          npx cap sync android
+      - name: Generate Android icons
+        run: |
+          mkdir -p assets
+          cp diwan-icon-512.png assets/icon.png
+          npx @capacitor/assets generate --iconBackgroundColor '#1b7a3d' --iconBackgroundColorDark '#0e1410' --android
 
       - name: Build Debug APK
         run: |
