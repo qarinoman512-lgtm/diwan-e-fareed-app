@@ -478,56 +478,12 @@
   </nav>
 
   <script>
-    const ITEMS = [
-      {
-        id: "kafi-1",
-        number: 1,
-        category: "کافیاں",
-        title: "کافی نمبر 1",
-        lines: [
-          "پھول کھڑیا ہے گلزارِ جاناں میں",
-          "ہر قطرہ ہے دریائے عرفاں میں",
-          "دل دی وادی وچ نورِ ازل ہے",
-          "ہر ساہ دا نغمہ بس جاناں میں"
-        ]
-      },
-      {
-        id: "kafi-2",
-        number: 2,
-        category: "کافیاں",
-        title: "کافی نمبر 2",
-        lines: [
-          "روہی دی ٹھنڈی ہوا آئی ہے",
-          "سجن دی یاد نال رُت سجائی ہے"
-        ]
-      },
-      {
-        id: "dohra-1",
-        number: 1,
-        category: "دوہڑے",
-        title: "دوہڑا نمبر 1",
-        lines: [
-          "صحرا وچ وی یار دا سایہ ملدا ہے",
-          "سچے دل نوں رب دا پیغام لبھدا ہے"
-        ]
-      },
-      {
-        id: "dohra-2",
-        number: 2,
-        category: "دوہڑے",
-        title: "دوہڑا نمبر 2",
-        lines: [
-          "عشق دی رمز کوئی سمجھ نہ پایا",
-          "جو ڈوبا اوہو موتی لے آیا"
-        ]
-      }
-    ];
-
+    const ITEMS = [];
     const state = {
       tab: "home",
       aboutSection: "app",
       activeCategory: "کافیاں",
-      currentId: localStorage.getItem("diwan_last_id") || ITEMS[0].id,
+      currentId: localStorage.getItem("diwan_last_id") || (ITEMS[0] ? ITEMS[0].id : ""),
       partIndex: Number(localStorage.getItem("diwan_last_part") || 0),
       hasResume: localStorage.getItem("diwan_has_resume") === "1",
       fontScale: Number(localStorage.getItem("diwan_font") || 1.15),
