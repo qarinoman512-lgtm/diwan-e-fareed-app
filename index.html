@@ -770,42 +770,78 @@
     }
 
     function renderReader(app) {
-      const item = ITEMS.find(x => x.id === state.currentId) || ITEMS[0];
-      const parts = getParts(item);
-      if (state.partIndex >= parts.length) state.partIndex = 0;
-      const currentLines = parts[state.partIndex];
-      const isFav = state.favorites.includes(item.id);
+  const item = ITEMS.find(x => x.id === state.currentId) || ITEMS[0];
+  const currentLines = Array.isArray(item.lines) ? item.lines : [];
+  const isFav = state.favorites.includes(item.id);
 
-      app.innerHTML = `
-        <div class="reader-top-row">
-          <button class="back-link" id="back-home">← واپس</button>
-          <span class="zoom-badge" id="zoom-badge">${Math.round(state.fontScale * 100)}%</span>
-        </div>
-        <div class="reader-tools">
-          <button class="tool-btn" id="font-plus" title="زوم ان">+</button>
-          <button class="tool-btn" id="font-minus" title="زوم آؤٹ">-</button>
-          <button class="tool-btn" id="share-btn">شئیر</button>
-          <button class="tool-btn" id="fav-btn">${isFav ? "♥" : "♡"}</button>
-        </div>
-        <div class="card-label">${escapeHtml(item.category)} • ${escapeHtml(item.title)}</div>
-        <div class="couplet-box">
-          ${currentLines.map(l => `<div class="couplet-line">${highlightText(l, state.tab === "search" ? state.query : "")}</div>`).join("")}
-        </div>
-        <div class="part-meta">حصہ ${state.partIndex + 1} از ${parts.length}</div>
-        <div class="pager">
-          <button id="prev-part" ${state.partIndex === 0 ? "disabled" : ""}>← پچھلا حصہ</button>
-          <button id="next-part" ${state.partIndex >= parts.length - 1 ? "disabled" : ""}>اگلا حصہ →</button>
-        </div>
-      `;
+  app.innerHTML = `
+    <div class="reader-top-row">
+      <button class="back-link" id="back-home">← واپس</button>
+      <span class="zoom-badge" id="zoom-badge">${Math.round(state.fontScale * 100)}%</span>
+    </div>
+    <div class="reader-tools">
+      <button class="tool-btn" id="font-plus">+</button>
+      <button class="tool-btn" id="font-minus">-</button>
+      <button class="tool-btn" id="share-btn">شئیر</button>
+      <button class="tool-btn" id="fav-btn">${isFav ? "♥" : "♡"}</button>
+    </div>
+    <div class="card-label">${escapeHtml(item.title || "")}</div>
+    <div class="couplet-box">
+      ${currentLines.map(l => `<div class="couplet">${escapeHtml(l)}</div>`).join("")}
+    </div>
+  `;
 
-      document.getElementById("back-home").onclick = () => goBackInternal();
-      document.getElementById("font-plus").onclick = () => { state.fontScale = Math.min(1.65, +(state.fontScale + 0.1).toFixed(2)); applyFont(); saveState(); };
-      document.getElementById("font-minus").onclick = () => { state.fontScale = Math.max(0.9, +(state.fontScale - 0.1).toFixed(2)); applyFont(); saveState(); };
-      document.getElementById("share-btn").onclick = () => openShareSheet(item, currentLines);
-      document.getElementById("fav-btn").onclick = () => toggleFav(item.id);
-      document.getElementById("prev-part").onclick = () => { state.partIndex--; saveState(); render(false); };
-      document.getElementById("next-part").onclick = () => { state.partIndex++; saveState(); render(false); };
-    }
+  document.getElementById("back-home").onclick = () => goBackInternal();
+  document.getElementById("font-plus").onclick = () => {
+    state.fontScale = Math.min(1.65, +(state.fontScale + 0.1).toFixed(2));
+    saveState();
+    render(false);
+  };
+  document.getElementById("font-minus").onclick = () => {
+    state.fontScale = Math.max(0.9, +(state.fontScale - 0.1).toFixed(2));
+    saveState();
+    render(false);
+  };
+  document.getElementById("share-btn").onclick = () => openShareSheet(item, currentLines);
+  document.getElementById("fav-btn").onclick = () => toggleFav(item.id);
+}
+
+      
+      
+      
+      
+      
+
+      
+        
+          
+          
+        
+        
+          
+          
+          
+          
+        
+        
+        
+          
+        
+        
+        
+          
+          
+        
+      
+
+      
+      
+      
+      
+      
+      
+      
+    
 
     function renderAbout(app) {
       let bodyHtml = "";
