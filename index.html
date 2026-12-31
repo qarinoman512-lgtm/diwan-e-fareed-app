@@ -9,7 +9,7 @@
     :root {
       --bg: #f6f1ea;
       --surface: #fffdf9;
-      --surface-soft: #f2e8e8;
+      --surface-soft: #efe4e6;
       --ink: #241918;
       --muted: #6e5b59;
       --accent: #7a3e48;
@@ -96,40 +96,173 @@
 
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
 
-    .hero-card {
+    /* Hero frame matching reference screenshot */
+    .hero-frame {
       background: var(--accent);
       color: #fff8f5;
-      border-radius: 20px;
-      padding: 20px 16px;
+      border-radius: 22px;
+      padding: 6px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(122, 62, 72, 0.18);
+    }
+    .hero-inner {
+      border: 1.5px solid rgba(255, 248, 245, 0.45);
+      border-radius: 18px;
+      padding: 24px 16px;
       text-align: center;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(122, 62, 72, 0.16);
     }
-    .hero-card h1 { margin: 0 0 4px; font-size: 26px; }
-    .hero-card p { margin: 0; opacity: 0.92; font-size: 15px; }
+    .hero-inner h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      line-height: 1.6;
+    }
+    .hero-inner .poet {
+      margin: 0 0 6px;
+      font-size: 18px;
+      opacity: 0.96;
+    }
+    .hero-inner .sub {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.85;
+    }
 
-    .two-boxes {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .main-box {
+    .daily-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 20px;
-      padding: 18px 14px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
       text-align: center;
-      cursor: pointer;
-      color: var(--ink);
-      font-family: inherit;
     }
-    .main-box.active {
+    .daily-title {
+      color: var(--accent);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .daily-verse {
+      font-size: calc(20px * var(--font-scale));
+      line-height: 2.2;
+      margin: 8px 0 10px;
+    }
+    .daily-meta {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .soft-pill-btn {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .resume-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .resume-top {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .resume-line {
+      font-size: 19px;
+      line-height: 1.9;
+      margin-bottom: 6px;
+    }
+    .resume-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .resume-link {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 18px 2px 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--ink);
+    }
+    .section-head span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .folder-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .folder-card.active {
       border-color: var(--accent);
       background: var(--surface-soft);
     }
-    .main-box strong { display: block; font-size: 22px; color: var(--accent); margin-bottom: 4px; }
-    .main-box span { font-size: 13px; color: var(--muted); }
+    .folder-arrow {
+      font-size: 22px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .folder-center {
+      text-align: center;
+      flex: 1;
+    }
+    .folder-center strong {
+      display: block;
+      font-size: 24px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .folder-center small {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .folder-badge {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
 
     .card {
       background: var(--surface);
@@ -233,6 +366,14 @@
       margin-bottom: 12px;
     }
 
+    mark.hl {
+      background: #ffe066;
+      color: #1c1400;
+      font-weight: 700;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
     .list-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -243,6 +384,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
     .bottom-nav {
@@ -277,7 +419,6 @@
       font-weight: 700;
     }
 
-    /* Share / Copy sheet */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -315,6 +456,23 @@
       font-size: 18px;
       line-height: 2;
       margin-bottom: 14px;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .social-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
     .sheet-actions {
       display: grid;
@@ -378,9 +536,17 @@
         <button class="back-link" id="close-sheet">✕</button>
       </div>
       <div class="sheet-preview" id="sheet-preview"></div>
+      <div class="social-grid">
+        <button class="social-btn" id="share-wa">واٹس ایپ</button>
+        <button class="social-btn" id="share-fb">فیس بک</button>
+        <button class="social-btn" id="share-tg">ٹیلیگرام</button>
+        <button class="social-btn" id="share-x">ایکس (X)</button>
+        <button class="social-btn" id="share-sms">میسجز / SMS</button>
+        <button class="social-btn" id="share-email">ای میل</button>
+      </div>
       <div class="sheet-actions">
         <button class="sheet-btn secondary" id="copy-sheet-btn">کلام کاپی کریں</button>
-        <button class="sheet-btn" id="native-share-btn">واٹس ایپ / دیگر شیئر</button>
+        <button class="sheet-btn" id="native-share-btn">فون کے تمام ایپس</button>
       </div>
     </div>
   </div>
@@ -398,6 +564,7 @@
     const ITEMS = [
       {
         id: "kafi-1",
+        number: 1,
         category: "کافیاں",
         title: "کافی نمبر 1",
         lines: [
@@ -408,12 +575,33 @@
         ]
       },
       {
+        id: "kafi-2",
+        number: 2,
+        category: "کافیاں",
+        title: "کافی نمبر 2",
+        lines: [
+          "روہی دی ٹھنڈی ہوا آئی ہے",
+          "سجن دی یاد نال رُت سجائی ہے"
+        ]
+      },
+      {
         id: "dohra-1",
+        number: 1,
         category: "دوہڑے",
         title: "دوہڑا نمبر 1",
         lines: [
           "صحرا وچ وی یار دا سایہ ملدا ہے",
           "سچے دل نوں رب دا پیغام لبھدا ہے"
+        ]
+      },
+      {
+        id: "dohra-2",
+        number: 2,
+        category: "دوہڑے",
+        title: "دوہڑا نمبر 2",
+        lines: [
+          "عشق دی رمز کوئی سمجھ نہ پایا",
+          "جو ڈوبا اوہو موتی لے آیا"
         ]
       }
     ];
@@ -423,13 +611,67 @@
       activeCategory: "کافیاں",
       currentId: localStorage.getItem("diwan_last_id") || ITEMS[0].id,
       partIndex: Number(localStorage.getItem("diwan_last_part") || 0),
+      hasResume: localStorage.getItem("diwan_has_resume") === "1",
       fontScale: Number(localStorage.getItem("diwan_font") || 1.15),
       dark: localStorage.getItem("diwan_dark") === "1",
       favorites: JSON.parse(localStorage.getItem("diwan_favs") || "[]"),
       query: "",
       shareText: "",
-      shareTitle: ""
+      shareTitle: "",
+      lastBackPress: 0
     };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function normalizeUrdu(str) {
+      return String(str || "")
+        .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 1632))
+        .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 1776))
+        .replace(/ہ|ھ|ة/g, "ہ")
+        .replace(/ی|ي|ى/g, "ی")
+        .replace(/ک|ك/g, "ک")
+        .replace(/ڑ/g, "ڑ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    function highlightText(text, q) {
+      const safe = escapeHtml(text);
+      const cleanQ = normalizeUrdu(q);
+      if (!cleanQ) return safe;
+      const tokens = cleanQ.split(/\s+/).filter(Boolean).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      if (!tokens.length) return safe;
+      const rx = new RegExp(`(${tokens.join("|")})`, "gi");
+      return safe.replace(rx, '<mark class="hl">$1</mark>');
+    }
+
+    function getDayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function getDailyVerse() {
+      const pool = [];
+      ITEMS.forEach(item => {
+        for (let i = 0; i < item.lines.length; i += 2) {
+          pool.push({
+            item,
+            partIndex: Math.floor(i / 2),
+            lines: item.lines.slice(i, i + 2)
+          });
+        }
+      });
+      if (!pool.length) return null;
+      const key = getDayKey();
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) {
+        hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+      }
+      return pool[hash % pool.length];
+    }
 
     function applyTheme() {
       document.body.classList.toggle("dark", state.dark);
@@ -446,6 +688,7 @@
     function saveState() {
       localStorage.setItem("diwan_last_id", state.currentId);
       localStorage.setItem("diwan_last_part", String(state.partIndex));
+      localStorage.setItem("diwan_has_resume", state.hasResume ? "1" : "0");
       localStorage.setItem("diwan_font", String(state.fontScale));
       localStorage.setItem("diwan_dark", state.dark ? "1" : "0");
       localStorage.setItem("diwan_favs", JSON.stringify(state.favorites));
@@ -484,12 +727,81 @@
       document.getElementById("share-sheet").classList.add("open");
     }
 
-    function openReader(id, part = 0) {
+    function openReader(id, part = 0, pushHist = true) {
       state.currentId = id;
       state.partIndex = part;
+      state.hasResume = true;
       state.tab = "reader";
       saveState();
+      if (pushHist) history.pushState({ view: "reader", id, part }, "", "#reader");
       render();
+    }
+
+    function goBackInternal() {
+      const sheet = document.getElementById("share-sheet");
+      if (sheet.classList.contains("open")) {
+        sheet.classList.remove("open");
+        return;
+      }
+      if (state.tab === "reader") {
+        const item = ITEMS.find(x => x.id === state.currentId);
+        if (item) state.activeCategory = item.category;
+        state.tab = "home";
+        render();
+        return;
+      }
+      if (state.tab !== "home") {
+        state.tab = "home";
+        render();
+        return;
+      }
+      const now = Date.now();
+      if (now - state.lastBackPress < 1800) {
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+          window.Capacitor.Plugins.App.exitApp();
+        } else {
+          window.close();
+        }
+      } else {
+        state.lastBackPress = now;
+        showToast("ایپ بند کرنے کے لیے دوبارہ بیک دبائیں");
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      goBackInternal();
+      history.pushState({ app: true }, "", window.location.pathname + window.location.search);
+    });
+
+    function searchItems(rawQ) {
+      const cleanQ = normalizeUrdu(rawQ);
+      if (!cleanQ) return ITEMS;
+
+      const numMatch = cleanQ.match(/^(?:کافی(?:اں)?|دوہ(?:ڑا|را|ڑے|رے))?\s*(?:نمبر|ن)?\s*(\d+)$/);
+      const isKafi = /کافی/.test(cleanQ);
+      const isDohra = /دوہ/.test(cleanQ);
+
+      return ITEMS.filter(it => {
+        const normTitle = normalizeUrdu(it.title);
+        const normCat = normalizeUrdu(it.category);
+        const normLines = it.lines.map(normalizeUrdu);
+
+        if (numMatch) {
+          const n = Number(numMatch[1]);
+          const catOk =
+            (!isKafi && !isDohra) ||
+            (isKafi && normCat.includes("کافی")) ||
+            (isDohra && normCat.includes("دوہ"));
+          if (catOk && (Number(it.number) === n || new RegExp(`(^|\\D)${n}(\\D|$)`).test(normTitle))) {
+            return true;
+          }
+        }
+        return (
+          normTitle.includes(cleanQ) ||
+          normCat.includes(cleanQ) ||
+          normLines.some(l => l.includes(cleanQ))
+        );
+      });
     }
 
     function renderReader(app) {
@@ -512,10 +824,10 @@
           <button class="tool-btn" id="fav-btn">${isFav ? "♥" : "♡"}</button>
         </div>
 
-        <div class="card-label">${item.category} • ${item.title}</div>
+        <div class="card-label">${escapeHtml(item.category)} • ${escapeHtml(item.title)}</div>
 
         <div class="couplet-box">
-          ${currentLines.map(l => `<div class="couplet-line">${l}</div>`).join("")}
+          ${currentLines.map(l => `<div class="couplet-line">${highlightText(l, state.tab === "search" ? state.query : "")}</div>`).join("")}
         </div>
 
         <div class="part-meta">حصہ ${state.partIndex + 1} از ${parts.length}</div>
@@ -526,11 +838,7 @@
         </div>
       `;
 
-      document.getElementById("back-home").onclick = () => {
-        state.activeCategory = item.category;
-        state.tab = "home";
-        render();
-      };
+      document.getElementById("back-home").onclick = () => goBackInternal();
       document.getElementById("font-plus").onclick = () => {
         state.fontScale = Math.min(1.65, +(state.fontScale + 0.1).toFixed(2));
         applyFont();
@@ -562,28 +870,66 @@
         const kafiCount = ITEMS.filter(x => x.category === "کافیاں").length;
         const dohraCount = ITEMS.filter(x => x.category === "دوہڑے").length;
         const list = ITEMS.filter(x => x.category === state.activeCategory);
+        const lastItem = ITEMS.find(x => x.id === state.currentId) || ITEMS[0];
+        const lastLine = lastItem.lines[state.partIndex * 2] || lastItem.lines[0] || "";
+        const daily = getDailyVerse();
 
         app.innerHTML = `
-          <div class="hero-card">
-            <h1>دیوانِ فرید</h1>
-            <p>صرف کافیاں اور دوہڑے</p>
+          <div class="hero-frame">
+            <div class="hero-inner">
+              <h1>دیوانِ فرید</h1>
+              <p class="poet">خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ</p>
+              <p class="sub">کافیاں اور دوہڑے</p>
+            </div>
           </div>
 
-          <div class="two-boxes">
-            <button class="main-box ${state.activeCategory === "کافیاں" ? "active" : ""}" onclick="setCat('کافیاں')">
+          ${daily ? `
+            <div class="daily-card">
+              <div class="daily-title">آج کا شعر</div>
+              <div class="daily-verse">${daily.lines.map(l => escapeHtml(l)).join("<br>")}</div>
+              <div class="daily-meta">${escapeHtml(daily.item.title)} • ${escapeHtml(daily.item.category)}</div>
+              <button class="soft-pill-btn" onclick="openReader('${daily.item.id}', ${daily.partIndex})">مکمل کلام پڑھیے ←</button>
+            </div>
+          ` : ""}
+
+          ${state.hasResume ? `
+            <div class="resume-card">
+              <div class="resume-top">جہاں مطالعہ چھوڑا تھا</div>
+              <div class="resume-line">${escapeHtml(lastLine)}</div>
+              <div class="resume-foot">
+                <span>${escapeHtml(lastItem.category)} • ${escapeHtml(lastItem.title)}</span>
+                <button class="resume-link" onclick="openReader('${lastItem.id}', ${state.partIndex})">← مطالعہ جاری رکھیے</button>
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="section-head">
+            <h2>مجموعہ ہائے کلام</h2>
+            <span>2 زمرے</span>
+          </div>
+
+          <div class="folder-card ${state.activeCategory === "کافیاں" ? "active" : ""}" onclick="setCat('کافیاں')">
+            <span class="folder-arrow">←</span>
+            <div class="folder-center">
               <strong>کافیاں</strong>
-              <span>${kafiCount} کلام</span>
-            </button>
-            <button class="main-box ${state.activeCategory === "دوہڑے" ? "active" : ""}" onclick="setCat('دوہڑے')">
-              <strong>دوہڑے</strong>
-              <span>${dohraCount} کلام</span>
-            </button>
+              <small>سرائیکی / اردو • ${kafiCount} کلام</small>
+            </div>
+            <span class="folder-badge">فہرست کھولئے</span>
           </div>
 
-          <div class="card-label">${state.activeCategory}</div>
+          <div class="folder-card ${state.activeCategory === "دوہڑے" ? "active" : ""}" onclick="setCat('دوہڑے')">
+            <span class="folder-arrow">←</span>
+            <div class="folder-center">
+              <strong>دوہڑے</strong>
+              <small>سرائیکی / اردو • ${dohraCount} کلام</small>
+            </div>
+            <span class="folder-badge">فہرست کھولئے</span>
+          </div>
+
+          <div class="card-label">${escapeHtml(state.activeCategory)}</div>
           ${list.map(it => `
             <div class="list-item" onclick="openReader('${it.id}', 0)">
-              <div><strong>${it.title}</strong><br><small style="color:var(--muted);">${it.lines[0] || ""}</small></div>
+              <div><strong>${escapeHtml(it.title)}</strong><br><small style="color:var(--muted);">${escapeHtml(it.lines[0] || "")}</small></div>
               <span>←</span>
             </div>
           `).join("")}
@@ -592,18 +938,21 @@
       }
 
       if (state.tab === "search") {
-        const q = state.query.trim();
-        const matches = ITEMS.filter(it =>
-          !q || it.title.includes(q) || it.category.includes(q) || it.lines.some(l => l.includes(q))
-        );
+        const matches = searchItems(state.query);
         app.innerHTML = `
-          <input class="search-input" id="q-input" placeholder="کافی یا دوہڑا تلاش کریں..." value="${q}" />
-          ${matches.map(it => `
-            <div class="list-item" onclick="openReader('${it.id}', 0)">
-              <div><strong>${it.title}</strong><br><small style="color:var(--muted);">${it.category} • ${it.lines[0] || ""}</small></div>
-              <span>←</span>
-            </div>
-          `).join("")}
+          <input class="search-input" id="q-input" placeholder="مثال: کافی 1، دوہڑا 2، یا کوئی لفظ..." value="${escapeHtml(state.query)}" />
+          ${matches.length ? matches.map(it => {
+            const matchedLine = it.lines.find(l => normalizeUrdu(l).includes(normalizeUrdu(state.query))) || it.lines[0] || "";
+            return `
+              <div class="list-item" onclick="openReader('${it.id}', 0)">
+                <div>
+                  <strong>${highlightText(it.title, state.query)}</strong>
+                  <br><small style="color:var(--muted);">${escapeHtml(it.category)} • ${highlightText(matchedLine, state.query)}</small>
+                </div>
+                <span>←</span>
+              </div>
+            `;
+          }).join("") : `<div class="card" style="text-align:center;">کوئی نتیجہ نہیں ملا۔</div>`}
         `;
         const inp = document.getElementById("q-input");
         inp.oninput = e => {
@@ -621,7 +970,7 @@
         app.innerHTML = favItems.length
           ? favItems.map(it => `
               <div class="list-item" onclick="openReader('${it.id}', 0)">
-                <span>♥ ${it.title} (${it.category})</span>
+                <span>♥ ${escapeHtml(it.title)} (${escapeHtml(it.category)})</span>
                 <span>←</span>
               </div>
             `).join("")
@@ -633,7 +982,7 @@
         <div class="card">
           <div class="card-label">تعارف</div>
           <p style="line-height:2; margin:0;">
-            دیوانِ فرید کی اس ایپ میں صرف کافیاں اور دوہڑے شامل ہیں، کریم و ڈارک موڈ، زوم اور شیئر مینو کے ساتھ۔
+            دیوانِ فرید (خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ) کی اس ایپ میں صرف کافیاں اور دوہڑے شامل ہیں، روزانہ بدلنے والا «آج کا شعر»، کریم و ڈارک موڈ، زوم، ہائی لائٹ سرچ اور شیئر مینو کے ساتھ۔
           </p>
         </div>
       `;
@@ -667,15 +1016,21 @@
 
     document.getElementById("native-share-btn").onclick = async () => {
       if (navigator.share) {
-        try {
-          await navigator.share({ title: state.shareTitle, text: state.shareText });
-        } catch {}
+        try { await navigator.share({ title: state.shareTitle, text: state.shareText }); } catch {}
       } else {
         window.open("https://wa.me/?text=" + encodeURIComponent(state.shareText), "_blank");
       }
     };
 
+    document.getElementById("share-wa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(state.shareText), "_blank");
+    document.getElementById("share-fb").onclick = () => window.open("https://www.facebook.com/sharer/sharer.php?quote=" + encodeURIComponent(state.shareText), "_blank");
+    document.getElementById("share-tg").onclick = () => window.open("https://t.me/share/url?text=" + encodeURIComponent(state.shareText), "_blank");
+    document.getElementById("share-x").onclick = () => window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(state.shareText), "_blank");
+    document.getElementById("share-sms").onclick = () => { window.location.href = "sms:?body=" + encodeURIComponent(state.shareText); };
+    document.getElementById("share-email").onclick = () => { window.location.href = "mailto:?subject=" + encodeURIComponent(state.shareTitle) + "&body=" + encodeURIComponent(state.shareText); };
+
     window.addEventListener("DOMContentLoaded", () => {
+      history.replaceState({ app: true }, "", window.location.pathname + window.location.search);
       applyTheme();
       applyFont();
       render();
