@@ -47,19 +47,18 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at center, #0c3b1e 0%, #05160c 100%);
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
     #diwan-splash img {
-      width: 150px;
-      height: 150px;
-      border-radius: 30px;
+      width: 132px;
+      height: 132px;
+      border-radius: 28px;
       object-fit: cover;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.55);
     }
     #diwan-splash .title {
-      margin-top: 16px;
+      margin-top: 12px;
       color: #f3d27a;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
     }
 
@@ -102,12 +101,11 @@
       border-radius: 22px;
       padding: 6px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(122, 62, 72, 0.18);
     }
     .hero-inner {
       border: 1.5px solid rgba(255, 248, 245, 0.45);
       border-radius: 18px;
-      padding: 24px 16px;
+      padding: 22px 16px;
       text-align: center;
     }
     .hero-inner h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.6; }
@@ -213,12 +211,12 @@
       color: #fff;
       border-color: var(--accent);
     }
-    .about-text p { line-height: 2.2; margin: 0 0 12px; font-size: 16px; }
+    .about-text p { line-height: 2.25; margin: 0 0 12px; font-size: 16px; }
     .about-heading {
       color: var(--accent);
       font-size: 16px;
       font-weight: 700;
-      margin: 14px 0 6px;
+      margin: 16px 0 6px;
       border-bottom: 1px dashed var(--border);
       padding-bottom: 4px;
     }
@@ -423,6 +421,8 @@
       border-radius: 999px;
       font-size: 14px;
       display: none;
+      max-width: 92vw;
+      text-align: center;
     }
     .toast.show { display: block; }
   </style>
@@ -537,7 +537,8 @@
       shareText: "",
       shareTitle: "",
       lastBackPress: 0,
-      historyPushed: false
+      historyPushed: false,
+      scrollByTab: { home: 0, search: 0, favorites: 0, about: 0 }
     };
 
     function escapeHtml(s) {
@@ -612,7 +613,7 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
     }
 
     async function copyTextSilent(text) {
@@ -643,7 +644,7 @@
       if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x => x !== id);
       else state.favorites.push(id);
       saveState();
-      render();
+      render(false);
     }
 
     function openShareSheet(item, lines) {
@@ -653,14 +654,28 @@
       document.getElementById("share-sheet").classList.add("open");
     }
 
+    function saveCurrentScroll() {
+      if (state.tab !== "reader") {
+        state.scrollByTab[state.tab] = window.scrollY || document.documentElement.scrollTop || 0;
+      }
+    }
+
+    function restoreTabScroll(targetTab) {
+      const y = state.scrollByTab[targetTab] || 0;
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: y, behavior: "instant" });
+      });
+    }
+
     function openReader(id, part = 0, pushHist = true) {
+      saveCurrentScroll();
       state.currentId = id;
       state.partIndex = part;
       state.hasResume = true;
       state.tab = "reader";
       saveState();
       if (pushHist) history.pushState({ view: "reader", id, part }, "", "#reader");
-      render();
+      render(true);
     }
 
     function exitAppNow() {
@@ -690,10 +705,16 @@
         const item = ITEMS.find(x => x.id === state.currentId);
         if (item) state.activeCategory = item.category;
         state.tab = "home";
-        render();
+        render(false);
+        restoreTabScroll("home");
         return;
       }
-      if (state.tab !== "home") { state.tab = "home"; render(); return; }
+      if (state.tab !== "home") {
+        state.tab = "home";
+        render(false);
+        restoreTabScroll("home");
+        return;
+      }
       const now = Date.now();
       if (now - state.lastBackPress < 1800) {
         exitAppNow();
@@ -766,8 +787,8 @@
       document.getElementById("font-minus").onclick = () => { state.fontScale = Math.max(0.9, +(state.fontScale - 0.1).toFixed(2)); applyFont(); saveState(); };
       document.getElementById("share-btn").onclick = () => openShareSheet(item, currentLines);
       document.getElementById("fav-btn").onclick = () => toggleFav(item.id);
-      document.getElementById("prev-part").onclick = () => { state.partIndex--; saveState(); render(); };
-      document.getElementById("next-part").onclick = () => { state.partIndex++; saveState(); render(); };
+      document.getElementById("prev-part").onclick = () => { state.partIndex--; saveState(); render(false); };
+      document.getElementById("next-part").onclick = () => { state.partIndex++; saveState(); render(false); };
     }
 
     function renderAbout(app) {
@@ -776,7 +797,7 @@
         bodyHtml = `
           <div class="card-label">ایپ کا تعارف</div>
           <div class="about-text">
-            <p>یہ ایپ حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ کے منتخب کلام (صرف کافیاں اور دوہڑے) کے سہل اور پرسکون مطالعے کے لیے مرتب کی گئی ہے۔</p>
+            <p>یہ ایپ حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ کے منتخب کلام (صرف کافیاں اور دوہڑے) کے سہل، صاف اور پرسکون مطالعے کے لیے مرتب کی گئی ہے۔</p>
             <p>سرائیکی متن کی اصل صورت اور تقدس کو برقرار رکھنے کے لیے اس ایپ میں خودکار لغت یا معنی شامل نہیں کیے گئے تاکہ کسی لفظ کا غلط مفہوم سامنے نہ آئے۔</p>
           </div>
           <div class="meta-box">
@@ -792,16 +813,16 @@
           <div class="card-label">سوانحِ حیات — خواجہ غلام فریدؒ</div>
           <div class="about-text">
             <div class="about-heading">ولادت اور خاندانی پس منظر</div>
-            <p>حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ 1845ء میں چاچڑاں شریف (ریاست بہاولپور) میں پیدا ہوئے۔ آپ کا تعلق ایک باوقار علمی و روحانی خانوادے سے تھا۔ بچپن میں ہی والدین کے سائے سے محروم ہو گئے، جس کے بعد بڑے بھائی خواجہ فخر جہاں رحمۃ اللہ تعالیٰ علیہ نے آپ کی تعلیم و تربیت فرمائی۔</p>
+            <p>حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ 1845ء میں چاچڑاں شریف (ریاست بہاولپور) میں پیدا ہوئے۔ آپ کا تعلق ایک باوقار علمی، دینی اور روحانی خانوادے سے تھا۔ بچپن میں ہی والدین کے سائے سے محروم ہو گئے، جس کے بعد آپ کے بڑے بھائی خواجہ فخر جہاں رحمۃ اللہ تعالیٰ علیہ نے آپ کی تعلیم، تربیت اور روحانی رہنمائی فرمائی۔</p>
 
             <div class="about-heading">علمی و روحانی مقام</div>
-            <p>آپ نے قرآن، حدیث، فقہ، تفسیر، منطق، فلسفہ اور عربی و فارسی علوم میں گہری مہارت حاصل کی۔ روحانیت میں آپ سلسلۂ عالیہ چشتیہ نظامیہ کے عظیم بزرگ تھے اور آپ کے فیض سے بے شمار طالبانِ حق نے روحانی منازل طے کیں۔</p>
+            <p>آپ نے قرآن، حدیث، فقہ، تفسیر، منطق، فلسفہ، تاریخ اور عربی و فارسی علوم میں غیر معمولی مہارت حاصل کی۔ تصوف و سلوک میں آپ سلسلۂ عالیہ چشتیہ نظامیہ کے عظیم پیشوا تھے اور آپ کی بارگاہ سے بے شمار طالبانِ حق نے ظاہری و باطنی فیض پایا۔</p>
 
             <div class="about-heading">روہی، کوٹ مٹھن اور شاعری</div>
-            <p>آپ کی زندگی کا بڑا حصہ کوٹ مٹھن میں گزرا، تاہم روہی کے صحرا سے آپ کو گہری عقیدت تھی۔ آپ کی کافیاں اور دوہڑے سرائیکی ادب کا تاج ہیں؛ ان میں توحید، عشقِ الٰہی، فقر، ہجر و وصال، اور انسانی رشتوں کا ایسا حسن ملتا ہے جو صدیوں بعد بھی تازہ ہے۔</p>
+            <p>آپ کی زندگی کا بڑا حصہ کوٹ مٹھن میں گزرا، تاہم روہی کے صحرا، ریت کے ٹیلوں، بارش کی رت اور سادہ دیہاتی زندگی سے آپ کو گہری عقیدت تھی۔ آپ کی کافیاں اور دوہڑے سرائیکی ادب کا سب سے روشن سرمایہ ہیں؛ ان میں توحید، عشقِ حقیقی، فقر، استغنا، ہجر و وصال اور انسانی رشتوں کا ایسا حسن ملتا ہے جو صدیوں بعد بھی زندہ اور تازہ ہے۔</p>
 
-            <div class="about-heading">وصال اور مزارِ اقدس</div>
-            <p>آپ کا وصال 1901ء میں ہوا اور آپ کا مزارِ اقدس کوٹ مٹھن میں مرجعِ خلائق ہے۔ آپ کا کلام برصغیر کے صوفیانہ ادب میں ہمیشہ زندہ رہے گا۔</p>
+            <div class="about-heading">فکر و پیغام اور وصال</div>
+            <p>آپ کا کلام انسان کو نفرتوں اور ظاہری تکلفات سے نکال کر اخلاص، محبت، خود شناسی اور بارگاہِ الٰہی میں سجدہ ریزی کی دعوت دیتا ہے۔ آپ کا وصال 1901ء میں ہوا اور آپ کا مزارِ اقدس کوٹ مٹھن میں مرجعِ خلائق ہے۔</p>
           </div>
         `;
       } else {
@@ -829,12 +850,20 @@
       `;
     }
 
-    function render() {
+    function render(scrollTop = false) {
       const app = document.getElementById("app");
       document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.tab));
 
-      if (state.tab === "reader") { renderReader(app); return; }
-      if (state.tab === "about") { renderAbout(app); return; }
+      if (state.tab === "reader") {
+        renderReader(app);
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+      if (state.tab === "about") {
+        renderAbout(app);
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
 
       if (state.tab === "home") {
         const kafiCount = ITEMS.filter(x => x.category === "کافیاں").length;
@@ -904,6 +933,7 @@
             </div>
           `).join("")}
         `;
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
 
@@ -927,11 +957,12 @@
         const inp = document.getElementById("q-input");
         inp.oninput = e => {
           state.query = e.target.value;
-          render();
+          render(false);
           const nextInp = document.getElementById("q-input");
           nextInp.focus();
           nextInp.setSelectionRange(nextInp.value.length, nextInp.value.length);
         };
+        if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
         return;
       }
 
@@ -944,13 +975,28 @@
             </div>
           `).join("")
         : `<div class="card" style="text-align:center;">ابھی کوئی کلام پسندیدہ میں محفوظ نہیں ہے۔</div>`;
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
     }
 
-    window.setCat = cat => { state.activeCategory = cat; render(); };
-    window.setAbout = sec => { state.aboutSection = sec; render(); };
+    window.setCat = cat => {
+      saveCurrentScroll();
+      state.activeCategory = cat;
+      render(false);
+      restoreTabScroll("home");
+    };
+    window.setAbout = sec => { state.aboutSection = sec; render(false); };
     window.openReader = openReader;
 
-    document.querySelectorAll(".nav-btn").forEach(btn => { btn.onclick = () => { state.tab = btn.dataset.tab; render(); }; });
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        saveCurrentScroll();
+        const nextTab = btn.dataset.tab;
+        state.tab = nextTab;
+        render(false);
+        restoreTabScroll(nextTab);
+      };
+    });
+
     document.getElementById("theme-toggle").onclick = () => { state.dark = !state.dark; applyTheme(); saveState(); };
     document.getElementById("close-sheet").onclick = () => { document.getElementById("share-sheet").classList.remove("open"); };
     document.getElementById("copy-sheet-btn").onclick = async () => {
@@ -968,11 +1014,16 @@
     document.getElementById("share-fb").onclick = async () => {
       await copyTextSilent(state.shareText);
       showToast("کلام کاپی ہو گیا — فیس بک میں پیسٹ کریں");
-      const pageUrl = encodeURIComponent(window.location.href.startsWith("http") ? window.location.href : "https://www.facebook.com/");
-      const quote = encodeURIComponent(state.shareText);
-      window.open(`https://www.facebook.com/dialog/share?app_id=966242223397117&display=popup&href=${pageUrl}&quote=${quote}`, "_blank");
+      window.open("https://www.facebook.com/", "_blank");
     };
-    document.getElementById("share-tg").onclick = () => window.open("https://t.me/share/url?text=" + encodeURIComponent(state.shareText), "_blank");
+    document.getElementById("share-tg").onclick = async () => {
+      await copyTextSilent(state.shareText);
+      showToast("کلام کاپی ہو گیا — ٹیلیگرام میں پیسٹ کریں");
+      window.location.href = "tg://msg_url?text=" + encodeURIComponent(state.shareText);
+      setTimeout(() => {
+        if (!document.hidden) window.open("https://t.me/", "_blank");
+      }, 900);
+    };
     document.getElementById("share-x").onclick = () => window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(state.shareText), "_blank");
     document.getElementById("share-sms").onclick = () => { window.location.href = "sms:?body=" + encodeURIComponent(state.shareText); };
     document.getElementById("share-email").onclick = () => { window.location.href = "mailto:?subject=" + encodeURIComponent(state.shareTitle) + "&body=" + encodeURIComponent(state.shareText); };
@@ -985,14 +1036,14 @@
       }
       applyTheme();
       applyFont();
-      render();
+      render(true);
       setTimeout(() => {
         const splash = document.getElementById("diwan-splash");
         if (!splash) return;
         splash.style.opacity = "0";
         splash.style.visibility = "hidden";
-        setTimeout(() => { splash.style.display = "none"; splash.remove(); }, 450);
-      }, 800);
+        setTimeout(() => { splash.style.display = "none"; splash.remove(); }, 200);
+      }, 250);
     });
   </script>
 </body>
