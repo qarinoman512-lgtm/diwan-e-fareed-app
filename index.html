@@ -96,7 +96,6 @@
 
     .container { max-width: 720px; margin: 0 auto; padding: 14px; }
 
-    /* Hero frame matching reference screenshot */
     .hero-frame {
       background: var(--accent);
       color: #fff8f5;
@@ -111,21 +110,9 @@
       padding: 24px 16px;
       text-align: center;
     }
-    .hero-inner h1 {
-      margin: 0 0 6px;
-      font-size: 32px;
-      line-height: 1.6;
-    }
-    .hero-inner .poet {
-      margin: 0 0 6px;
-      font-size: 18px;
-      opacity: 0.96;
-    }
-    .hero-inner .sub {
-      margin: 0;
-      font-size: 14px;
-      opacity: 0.85;
-    }
+    .hero-inner h1 { margin: 0 0 6px; font-size: 32px; line-height: 1.6; }
+    .hero-inner .poet { margin: 0 0 6px; font-size: 18px; opacity: 0.96; }
+    .hero-inner .sub { margin: 0; font-size: 14px; opacity: 0.85; }
 
     .daily-card {
       background: var(--surface);
@@ -135,22 +122,9 @@
       margin-bottom: 14px;
       text-align: center;
     }
-    .daily-title {
-      color: var(--accent);
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .daily-verse {
-      font-size: calc(20px * var(--font-scale));
-      line-height: 2.2;
-      margin: 8px 0 10px;
-    }
-    .daily-meta {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .daily-title { color: var(--accent); font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+    .daily-verse { font-size: calc(20px * var(--font-scale)); line-height: 2.2; margin: 8px 0 10px; }
+    .daily-meta { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
     .soft-pill-btn {
       display: inline-block;
       background: var(--surface-soft);
@@ -171,50 +145,14 @@
       padding: 16px;
       margin-bottom: 14px;
     }
-    .resume-top {
-      font-size: 14px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .resume-line {
-      font-size: 19px;
-      line-height: 1.9;
-      margin-bottom: 6px;
-    }
-    .resume-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .resume-link {
-      border: none;
-      background: transparent;
-      color: var(--accent);
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0;
-    }
+    .resume-top { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .resume-line { font-size: 19px; line-height: 1.9; margin-bottom: 6px; }
+    .resume-foot { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; }
+    .resume-link { border: none; background: transparent; color: var(--accent); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0; }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 18px 2px 10px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 22px;
-      color: var(--ink);
-    }
-    .section-head span {
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 10px; }
+    .section-head h2 { margin: 0; font-size: 22px; color: var(--ink); }
+    .section-head span { font-size: 14px; color: var(--muted); }
 
     .folder-card {
       background: var(--surface);
@@ -227,32 +165,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .folder-card.active {
-      border-color: var(--accent);
-      background: var(--surface-soft);
-    }
-    .folder-arrow {
-      font-size: 22px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .folder-center {
-      text-align: center;
-      flex: 1;
-    }
-    .folder-center strong {
-      display: block;
-      font-size: 24px;
-      color: var(--ink);
-      line-height: 1.7;
-    }
-    .folder-center small {
-      display: block;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .folder-card.active { border-color: var(--accent); background: var(--surface-soft); }
+    .folder-arrow { font-size: 22px; color: var(--accent); font-weight: 700; }
+    .folder-center { text-align: center; flex: 1; }
+    .folder-center strong { display: block; font-size: 24px; color: var(--ink); line-height: 1.7; }
+    .folder-center small { display: block; color: var(--muted); font-size: 14px; }
     .folder-badge {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -271,20 +189,41 @@
       padding: 16px;
       margin-bottom: 14px;
     }
-    .card-label {
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      text-align: center;
-    }
+    .card-label { color: var(--accent); font-size: 16px; font-weight: 700; margin-bottom: 8px; text-align: center; }
 
-    .reader-top-row {
+    .about-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .about-tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .about-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .about-text p { line-height: 2.15; margin: 0 0 12px; font-size: 16px; }
+    .meta-row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 15px;
     }
+    .meta-row:last-child { border-bottom: none; }
+
+    .reader-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .back-link {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -304,12 +243,7 @@
       padding: 4px 10px;
     }
 
-    .reader-tools {
-      display: grid;
-      grid-template-columns: 56px 56px 1fr 56px;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .reader-tools { display: grid; grid-template-columns: 56px 56px 1fr 56px; gap: 8px; margin-bottom: 12px; }
     .tool-btn {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -329,19 +263,10 @@
       text-align: center;
       margin-bottom: 12px;
     }
-    .couplet-line {
-      font-size: calc(20px * var(--font-scale));
-      line-height: 2.25;
-      margin: 4px 0;
-    }
+    .couplet-line { font-size: calc(20px * var(--font-scale)); line-height: 2.25; margin: 4px 0; }
     .part-meta { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 14px; }
 
-    .pager {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+    .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .pager button {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -366,13 +291,7 @@
       margin-bottom: 12px;
     }
 
-    mark.hl {
-      background: #ffe066;
-      color: #1c1400;
-      font-weight: 700;
-      padding: 0 3px;
-      border-radius: 4px;
-    }
+    mark.hl { background: #ffe066; color: #1c1400; font-weight: 700; padding: 0 3px; border-radius: 4px; }
 
     .list-item {
       background: var(--surface);
@@ -413,11 +332,7 @@
       align-items: center;
       gap: 2px;
     }
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 
     .sheet-backdrop {
       position: fixed;
@@ -439,12 +354,7 @@
       padding: 18px 16px 24px;
       border-top: 1px solid var(--border);
     }
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+    .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sheet-head h3 { margin: 0; font-size: 18px; color: var(--accent); }
     .sheet-preview {
       background: var(--surface-soft);
@@ -457,12 +367,7 @@
       line-height: 2;
       margin-bottom: 14px;
     }
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
+    .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .social-btn {
       border: 1px solid var(--border);
       background: var(--surface-soft);
@@ -474,11 +379,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .sheet-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .sheet-btn {
       border: 1px solid var(--border);
       background: var(--accent);
@@ -490,10 +391,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .sheet-btn.secondary {
-      background: var(--surface-soft);
-      color: var(--ink);
-    }
+    .sheet-btn.secondary { background: var(--surface-soft); color: var(--ink); }
     .toast {
       position: fixed;
       bottom: 96px;
@@ -608,6 +506,7 @@
 
     const state = {
       tab: "home",
+      aboutSection: "app",
       activeCategory: "کافیاں",
       currentId: localStorage.getItem("diwan_last_id") || ITEMS[0].id,
       partIndex: Number(localStorage.getItem("diwan_last_part") || 0),
@@ -618,7 +517,8 @@
       query: "",
       shareText: "",
       shareTitle: "",
-      lastBackPress: 0
+      lastBackPress: 0,
+      historyPushed: false
     };
 
     function escapeHtml(s) {
@@ -657,19 +557,13 @@
       const pool = [];
       ITEMS.forEach(item => {
         for (let i = 0; i < item.lines.length; i += 2) {
-          pool.push({
-            item,
-            partIndex: Math.floor(i / 2),
-            lines: item.lines.slice(i, i + 2)
-          });
+          pool.push({ item, partIndex: Math.floor(i / 2), lines: item.lines.slice(i, i + 2) });
         }
       });
       if (!pool.length) return null;
       const key = getDayKey();
       let hash = 0;
-      for (let i = 0; i < key.length; i++) {
-        hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-      }
+      for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
       return pool[hash % pool.length];
     }
 
@@ -702,20 +596,33 @@
       window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
 
+    async function copyTextSilent(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
     function getParts(item) {
       const parts = [];
-      for (let i = 0; i < item.lines.length; i += 2) {
-        parts.push(item.lines.slice(i, i + 2));
-      }
+      for (let i = 0; i < item.lines.length; i += 2) parts.push(item.lines.slice(i, i + 2));
       return parts.length ? parts : [[""]];
     }
 
     function toggleFav(id) {
-      if (state.favorites.includes(id)) {
-        state.favorites = state.favorites.filter(x => x !== id);
-      } else {
-        state.favorites.push(id);
-      }
+      if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x => x !== id);
+      else state.favorites.push(id);
       saveState();
       render();
     }
@@ -737,12 +644,29 @@
       render();
     }
 
-    function goBackInternal() {
-      const sheet = document.getElementById("share-sheet");
-      if (sheet.classList.contains("open")) {
-        sheet.classList.remove("open");
+    function exitAppNow() {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.exitApp();
         return;
       }
+      if (window.cordova && window.cordova.plugins && window.cordova.plugins.exit) {
+        window.cordova.plugins.exit();
+        return;
+      }
+      if (window.Android && typeof window.Android.exitApp === "function") {
+        window.Android.exitApp();
+        return;
+      }
+      if (window.AndroidInterface && typeof window.AndroidInterface.exitApp === "function") {
+        window.AndroidInterface.exitApp();
+        return;
+      }
+      try { window.open("", "_self"); window.close(); } catch {}
+    }
+
+    function goBackInternal() {
+      const sheet = document.getElementById("share-sheet");
+      if (sheet.classList.contains("open")) { sheet.classList.remove("open"); return; }
       if (state.tab === "reader") {
         const item = ITEMS.find(x => x.id === state.currentId);
         if (item) state.activeCategory = item.category;
@@ -750,18 +674,10 @@
         render();
         return;
       }
-      if (state.tab !== "home") {
-        state.tab = "home";
-        render();
-        return;
-      }
+      if (state.tab !== "home") { state.tab = "home"; render(); return; }
       const now = Date.now();
       if (now - state.lastBackPress < 1800) {
-        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-          window.Capacitor.Plugins.App.exitApp();
-        } else {
-          window.close();
-        }
+        exitAppNow();
       } else {
         state.lastBackPress = now;
         showToast("ایپ بند کرنے کے لیے دوبارہ بیک دبائیں");
@@ -773,34 +689,27 @@
       history.pushState({ app: true }, "", window.location.pathname + window.location.search);
     });
 
+    document.addEventListener("backbutton", (e) => {
+      e.preventDefault();
+      goBackInternal();
+    }, false);
+
     function searchItems(rawQ) {
       const cleanQ = normalizeUrdu(rawQ);
       if (!cleanQ) return ITEMS;
-
       const numMatch = cleanQ.match(/^(?:کافی(?:اں)?|دوہ(?:ڑا|را|ڑے|رے))?\s*(?:نمبر|ن)?\s*(\d+)$/);
       const isKafi = /کافی/.test(cleanQ);
       const isDohra = /دوہ/.test(cleanQ);
-
       return ITEMS.filter(it => {
         const normTitle = normalizeUrdu(it.title);
         const normCat = normalizeUrdu(it.category);
         const normLines = it.lines.map(normalizeUrdu);
-
         if (numMatch) {
           const n = Number(numMatch[1]);
-          const catOk =
-            (!isKafi && !isDohra) ||
-            (isKafi && normCat.includes("کافی")) ||
-            (isDohra && normCat.includes("دوہ"));
-          if (catOk && (Number(it.number) === n || new RegExp(`(^|\\D)${n}(\\D|$)`).test(normTitle))) {
-            return true;
-          }
+          const catOk = (!isKafi && !isDohra) || (isKafi && normCat.includes("کافی")) || (isDohra && normCat.includes("دوہ"));
+          if (catOk && (Number(it.number) === n || new RegExp(`(^|\\D)${n}(\\D|$)`).test(normTitle))) return true;
         }
-        return (
-          normTitle.includes(cleanQ) ||
-          normCat.includes(cleanQ) ||
-          normLines.some(l => l.includes(cleanQ))
-        );
+        return normTitle.includes(cleanQ) || normCat.includes(cleanQ) || normLines.some(l => l.includes(cleanQ));
       });
     }
 
@@ -816,22 +725,17 @@
           <button class="back-link" id="back-home">← واپس</button>
           <span class="zoom-badge" id="zoom-badge">${Math.round(state.fontScale * 100)}%</span>
         </div>
-
         <div class="reader-tools">
           <button class="tool-btn" id="font-plus" title="زوم ان">+</button>
           <button class="tool-btn" id="font-minus" title="زوم آؤٹ">-</button>
           <button class="tool-btn" id="share-btn">شئیر</button>
           <button class="tool-btn" id="fav-btn">${isFav ? "♥" : "♡"}</button>
         </div>
-
         <div class="card-label">${escapeHtml(item.category)} • ${escapeHtml(item.title)}</div>
-
         <div class="couplet-box">
           ${currentLines.map(l => `<div class="couplet-line">${highlightText(l, state.tab === "search" ? state.query : "")}</div>`).join("")}
         </div>
-
         <div class="part-meta">حصہ ${state.partIndex + 1} از ${parts.length}</div>
-
         <div class="pager">
           <button id="prev-part" ${state.partIndex === 0 ? "disabled" : ""}>← پچھلا حصہ</button>
           <button id="next-part" ${state.partIndex >= parts.length - 1 ? "disabled" : ""}>اگلا حصہ →</button>
@@ -839,32 +743,67 @@
       `;
 
       document.getElementById("back-home").onclick = () => goBackInternal();
-      document.getElementById("font-plus").onclick = () => {
-        state.fontScale = Math.min(1.65, +(state.fontScale + 0.1).toFixed(2));
-        applyFont();
-        saveState();
-      };
-      document.getElementById("font-minus").onclick = () => {
-        state.fontScale = Math.max(0.9, +(state.fontScale - 0.1).toFixed(2));
-        applyFont();
-        saveState();
-      };
+      document.getElementById("font-plus").onclick = () => { state.fontScale = Math.min(1.65, +(state.fontScale + 0.1).toFixed(2)); applyFont(); saveState(); };
+      document.getElementById("font-minus").onclick = () => { state.fontScale = Math.max(0.9, +(state.fontScale - 0.1).toFixed(2)); applyFont(); saveState(); };
       document.getElementById("share-btn").onclick = () => openShareSheet(item, currentLines);
       document.getElementById("fav-btn").onclick = () => toggleFav(item.id);
       document.getElementById("prev-part").onclick = () => { state.partIndex--; saveState(); render(); };
       document.getElementById("next-part").onclick = () => { state.partIndex++; saveState(); render(); };
     }
 
+    function renderAbout(app) {
+      let bodyHtml = "";
+      if (state.aboutSection === "app") {
+        bodyHtml = `
+          <div class="card-label">ایپ کا تعارف</div>
+          <div class="about-text">
+            <p>یہ ایپ حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ کے منتخب کلام (صرف کافیاں اور دوہڑے) کے سہل اور پرسکون مطالعے کے لیے بنائی گئی ہے۔</p>
+            <p>متن کی درستگی اور سرائیکی الفاظ کے احترام کے پیشِ نظر اس ایپ میں خودکار لغت یا معنی شامل نہیں کیے گئے تاکہ کسی لفظ کا غلط مفہوم سامنے نہ آئے۔</p>
+          </div>
+          <div class="card">
+            <div class="meta-row"><span>شاعر</span><strong>خواجہ غلام فریدؒ</strong></div>
+            <div class="meta-row"><span>مرتب / تیار کنندہ</span><strong>نعمان سندھی</strong></div>
+            <div class="meta-row"><span>رابطہ ای میل</span><strong dir="ltr">qarinoman512@gmail.com</strong></div>
+            <div class="meta-row"><span>شامل اصناف</span><strong>کافیاں اور دوہڑے</strong></div>
+            <div class="meta-row"><span>مطالعہ کی حالت</span><strong>مکمل آف لائن</strong></div>
+          </div>
+        `;
+      } else if (state.aboutSection === "poet") {
+        bodyHtml = `
+          <div class="card-label">سوانحِ حیات — خواجہ غلام فریدؒ</div>
+          <div class="about-text">
+            <p>حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ (1845ء – 1901ء) سرائیکی اور اردو ادب کے نامور صوفی شاعر اور چشتیہ نظامیہ سلسلے کے بزرگ تھے۔ آپ کی ولادت چاچڑاں شریف میں ہوئی اور عمر کا بڑا حصہ کوٹ مٹھن میں گزرا۔</p>
+            <p>آپ کی کافیاں اور دوہڑے روہی کے صحرا، عشقِ الٰہی، توحید اور انسانی رشتوں کی گہری معنویت رکھتے ہیں۔ آپ کا مزارِ اقدس کوٹ مٹھن میں مرجعِ خلائق ہے۔</p>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="card-label">پرائیویسی پالیسی</div>
+          <div class="about-text">
+            <p>تمام کلام اور تلاش کی سہولت آف لائن کام کرتی ہے۔ اس ایپ میں اشتہارات، ٹریکنگ، صارف اکاؤنٹ یا غیر ضروری انٹرنیٹ رسائی شامل نہیں ہے۔</p>
+            <p>پسندیدہ کلام، فونٹ سائز، تھیم اور آخری پڑھے گئے حصے کی معلومات صرف آپ کے اپنے فون میں محفوظ رہتی ہیں؛ ایپ کا ڈیٹا صاف کرنے پر یہ ختم ہو سکتی ہیں۔</p>
+            <p>شیئر کرنے پر منتخب کلام صرف آپ کی چنی ہوئی ایپ کو بھیجا جاتا ہے، جس کی پرائیویسی اسی ایپ کے تابع ہوتی ہے۔</p>
+            <p><strong>تیار کنندہ:</strong> نعمان سندھی<br><strong>رابطہ:</strong> <span dir="ltr">qarinoman512@gmail.com</span></p>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <div class="about-tabs">
+          <button class="about-tab-btn ${state.aboutSection === "app" ? "active" : ""}" onclick="setAbout('app')">ایپ کا تعارف</button>
+          <button class="about-tab-btn ${state.aboutSection === "poet" ? "active" : ""}" onclick="setAbout('poet')">خواجہ صاحبؒ</button>
+          <button class="about-tab-btn ${state.aboutSection === "privacy" ? "active" : ""}" onclick="setAbout('privacy')">پرائیویسی پالیسی</button>
+        </div>
+        <div class="card">${bodyHtml}</div>
+      `;
+    }
+
     function render() {
       const app = document.getElementById("app");
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === state.tab);
-      });
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.tab));
 
-      if (state.tab === "reader") {
-        renderReader(app);
-        return;
-      }
+      if (state.tab === "reader") { renderReader(app); return; }
+      if (state.tab === "about") { renderAbout(app); return; }
 
       if (state.tab === "home") {
         const kafiCount = ITEMS.filter(x => x.category === "کافیاں").length;
@@ -965,72 +904,54 @@
         return;
       }
 
-      if (state.tab === "favorites") {
-        const favItems = ITEMS.filter(x => state.favorites.includes(x.id));
-        app.innerHTML = favItems.length
-          ? favItems.map(it => `
-              <div class="list-item" onclick="openReader('${it.id}', 0)">
-                <span>♥ ${escapeHtml(it.title)} (${escapeHtml(it.category)})</span>
-                <span>←</span>
-              </div>
-            `).join("")
-          : `<div class="card" style="text-align:center;">ابھی کوئی کلام پسندیدہ میں محفوظ نہیں ہے۔</div>`;
-        return;
-      }
-
-      app.innerHTML = `
-        <div class="card">
-          <div class="card-label">تعارف</div>
-          <p style="line-height:2; margin:0;">
-            دیوانِ فرید (خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ) کی اس ایپ میں صرف کافیاں اور دوہڑے شامل ہیں، روزانہ بدلنے والا «آج کا شعر»، کریم و ڈارک موڈ، زوم، ہائی لائٹ سرچ اور شیئر مینو کے ساتھ۔
-          </p>
-        </div>
-      `;
+      const favItems = ITEMS.filter(x => state.favorites.includes(x.id));
+      app.innerHTML = favItems.length
+        ? favItems.map(it => `
+            <div class="list-item" onclick="openReader('${it.id}', 0)">
+              <span>♥ ${escapeHtml(it.title)} (${escapeHtml(it.category)})</span>
+              <span>←</span>
+            </div>
+          `).join("")
+        : `<div class="card" style="text-align:center;">ابھی کوئی کلام پسندیدہ میں محفوظ نہیں ہے۔</div>`;
     }
 
     window.setCat = cat => { state.activeCategory = cat; render(); };
+    window.setAbout = sec => { state.aboutSection = sec; render(); };
     window.openReader = openReader;
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.onclick = () => { state.tab = btn.dataset.tab; render(); };
-    });
-
-    document.getElementById("theme-toggle").onclick = () => {
-      state.dark = !state.dark;
-      applyTheme();
-      saveState();
-    };
-
-    document.getElementById("close-sheet").onclick = () => {
-      document.getElementById("share-sheet").classList.remove("open");
-    };
-
+    document.querySelectorAll(".nav-btn").forEach(btn => { btn.onclick = () => { state.tab = btn.dataset.tab; render(); }; });
+    document.getElementById("theme-toggle").onclick = () => { state.dark = !state.dark; applyTheme(); saveState(); };
+    document.getElementById("close-sheet").onclick = () => { document.getElementById("share-sheet").classList.remove("open"); };
     document.getElementById("copy-sheet-btn").onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(state.shareText);
-        showToast("کلام کاپی ہو گیا");
-      } catch {
-        showToast("کاپی نہ ہو سکا");
-      }
+      const ok = await copyTextSilent(state.shareText);
+      showToast(ok ? "کلام کاپی ہو گیا" : "کاپی نہ ہو سکا");
     };
-
     document.getElementById("native-share-btn").onclick = async () => {
       if (navigator.share) {
-        try { await navigator.share({ title: state.shareTitle, text: state.shareText }); } catch {}
-      } else {
-        window.open("https://wa.me/?text=" + encodeURIComponent(state.shareText), "_blank");
+        try { await navigator.share({ title: state.shareTitle, text: state.shareText }); return; } catch {}
       }
+      await copyTextSilent(state.shareText);
+      window.open("https://wa.me/?text=" + encodeURIComponent(state.shareText), "_blank");
     };
-
     document.getElementById("share-wa").onclick = () => window.open("https://wa.me/?text=" + encodeURIComponent(state.shareText), "_blank");
-    document.getElementById("share-fb").onclick = () => window.open("https://www.facebook.com/sharer/sharer.php?quote=" + encodeURIComponent(state.shareText), "_blank");
+    document.getElementById("share-fb").onclick = async () => {
+      await copyTextSilent(state.shareText);
+      showToast("کلام کاپی ہو گیا — فیس بک میں پیسٹ کریں");
+      const pageUrl = encodeURIComponent(window.location.href.startsWith("http") ? window.location.href : "https://www.facebook.com/");
+      const quote = encodeURIComponent(state.shareText);
+      window.open(`https://www.facebook.com/dialog/share?app_id=966242223397117&display=popup&href=${pageUrl}&quote=${quote}`, "_blank");
+    };
     document.getElementById("share-tg").onclick = () => window.open("https://t.me/share/url?text=" + encodeURIComponent(state.shareText), "_blank");
     document.getElementById("share-x").onclick = () => window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(state.shareText), "_blank");
     document.getElementById("share-sms").onclick = () => { window.location.href = "sms:?body=" + encodeURIComponent(state.shareText); };
     document.getElementById("share-email").onclick = () => { window.location.href = "mailto:?subject=" + encodeURIComponent(state.shareTitle) + "&body=" + encodeURIComponent(state.shareText); };
 
     window.addEventListener("DOMContentLoaded", () => {
-      history.replaceState({ app: true }, "", window.location.pathname + window.location.search);
+      if (!state.historyPushed) {
+        history.replaceState({ app: true }, "", window.location.pathname + window.location.search);
+        history.pushState({ appGuard: true }, "", window.location.pathname + window.location.search);
+        state.historyPushed = true;
+      }
       applyTheme();
       applyFont();
       render();
