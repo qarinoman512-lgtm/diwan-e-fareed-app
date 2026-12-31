@@ -147,7 +147,7 @@
     }
     .resume-top { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
     .resume-line { font-size: 19px; line-height: 1.9; margin-bottom: 6px; }
-    .resume-foot { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; }
+    .resume-foot { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; gap: 8px; flex-wrap: wrap; }
     .resume-link { border: none; background: transparent; color: var(--accent); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; padding: 0; }
 
     .section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 2px 10px; }
@@ -189,7 +189,7 @@
       padding: 16px;
       margin-bottom: 14px;
     }
-    .card-label { color: var(--accent); font-size: 16px; font-weight: 700; margin-bottom: 8px; text-align: center; }
+    .card-label { color: var(--accent); font-size: 17px; font-weight: 700; margin-bottom: 10px; text-align: center; }
 
     .about-tabs {
       display: grid;
@@ -213,15 +213,34 @@
       color: #fff;
       border-color: var(--accent);
     }
-    .about-text p { line-height: 2.15; margin: 0 0 12px; font-size: 16px; }
+    .about-text p { line-height: 2.2; margin: 0 0 12px; font-size: 16px; }
+    .about-heading {
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 4px;
+    }
+    .meta-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-top: 12px;
+    }
     .meta-row {
       display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 9px 0;
       border-bottom: 1px dashed var(--border);
       font-size: 15px;
     }
     .meta-row:last-child { border-bottom: none; }
+    .meta-row span { color: var(--muted); font-size: 13px; }
+    .meta-row strong { font-size: 16px; word-break: break-all; }
 
     .reader-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .back-link {
@@ -757,13 +776,13 @@
         bodyHtml = `
           <div class="card-label">ایپ کا تعارف</div>
           <div class="about-text">
-            <p>یہ ایپ حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ کے منتخب کلام (صرف کافیاں اور دوہڑے) کے سہل اور پرسکون مطالعے کے لیے بنائی گئی ہے۔</p>
-            <p>متن کی درستگی اور سرائیکی الفاظ کے احترام کے پیشِ نظر اس ایپ میں خودکار لغت یا معنی شامل نہیں کیے گئے تاکہ کسی لفظ کا غلط مفہوم سامنے نہ آئے۔</p>
+            <p>یہ ایپ حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ کے منتخب کلام (صرف کافیاں اور دوہڑے) کے سہل اور پرسکون مطالعے کے لیے مرتب کی گئی ہے۔</p>
+            <p>سرائیکی متن کی اصل صورت اور تقدس کو برقرار رکھنے کے لیے اس ایپ میں خودکار لغت یا معنی شامل نہیں کیے گئے تاکہ کسی لفظ کا غلط مفہوم سامنے نہ آئے۔</p>
           </div>
-          <div class="card">
+          <div class="meta-box">
             <div class="meta-row"><span>شاعر</span><strong>خواجہ غلام فریدؒ</strong></div>
             <div class="meta-row"><span>مرتب / تیار کنندہ</span><strong>نعمان سندھی</strong></div>
-            <div class="meta-row"><span>رابطہ ای میل</span><strong dir="ltr">qarinoman512@gmail.com</strong></div>
+            <div class="meta-row"><span>رابطہ ای میل</span><strong>qarinoman512@gmail.com</strong></div>
             <div class="meta-row"><span>شامل اصناف</span><strong>کافیاں اور دوہڑے</strong></div>
             <div class="meta-row"><span>مطالعہ کی حالت</span><strong>مکمل آف لائن</strong></div>
           </div>
@@ -772,8 +791,17 @@
         bodyHtml = `
           <div class="card-label">سوانحِ حیات — خواجہ غلام فریدؒ</div>
           <div class="about-text">
-            <p>حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ (1845ء – 1901ء) سرائیکی اور اردو ادب کے نامور صوفی شاعر اور چشتیہ نظامیہ سلسلے کے بزرگ تھے۔ آپ کی ولادت چاچڑاں شریف میں ہوئی اور عمر کا بڑا حصہ کوٹ مٹھن میں گزرا۔</p>
-            <p>آپ کی کافیاں اور دوہڑے روہی کے صحرا، عشقِ الٰہی، توحید اور انسانی رشتوں کی گہری معنویت رکھتے ہیں۔ آپ کا مزارِ اقدس کوٹ مٹھن میں مرجعِ خلائق ہے۔</p>
+            <div class="about-heading">ولادت اور خاندانی پس منظر</div>
+            <p>حضرت خواجہ غلام فرید رحمۃ اللہ تعالیٰ علیہ 1845ء میں چاچڑاں شریف (ریاست بہاولپور) میں پیدا ہوئے۔ آپ کا تعلق ایک باوقار علمی و روحانی خانوادے سے تھا۔ بچپن میں ہی والدین کے سائے سے محروم ہو گئے، جس کے بعد بڑے بھائی خواجہ فخر جہاں رحمۃ اللہ تعالیٰ علیہ نے آپ کی تعلیم و تربیت فرمائی۔</p>
+
+            <div class="about-heading">علمی و روحانی مقام</div>
+            <p>آپ نے قرآن، حدیث، فقہ، تفسیر، منطق، فلسفہ اور عربی و فارسی علوم میں گہری مہارت حاصل کی۔ روحانیت میں آپ سلسلۂ عالیہ چشتیہ نظامیہ کے عظیم بزرگ تھے اور آپ کے فیض سے بے شمار طالبانِ حق نے روحانی منازل طے کیں۔</p>
+
+            <div class="about-heading">روہی، کوٹ مٹھن اور شاعری</div>
+            <p>آپ کی زندگی کا بڑا حصہ کوٹ مٹھن میں گزرا، تاہم روہی کے صحرا سے آپ کو گہری عقیدت تھی۔ آپ کی کافیاں اور دوہڑے سرائیکی ادب کا تاج ہیں؛ ان میں توحید، عشقِ الٰہی، فقر، ہجر و وصال، اور انسانی رشتوں کا ایسا حسن ملتا ہے جو صدیوں بعد بھی تازہ ہے۔</p>
+
+            <div class="about-heading">وصال اور مزارِ اقدس</div>
+            <p>آپ کا وصال 1901ء میں ہوا اور آپ کا مزارِ اقدس کوٹ مٹھن میں مرجعِ خلائق ہے۔ آپ کا کلام برصغیر کے صوفیانہ ادب میں ہمیشہ زندہ رہے گا۔</p>
           </div>
         `;
       } else {
@@ -783,7 +811,10 @@
             <p>تمام کلام اور تلاش کی سہولت آف لائن کام کرتی ہے۔ اس ایپ میں اشتہارات، ٹریکنگ، صارف اکاؤنٹ یا غیر ضروری انٹرنیٹ رسائی شامل نہیں ہے۔</p>
             <p>پسندیدہ کلام، فونٹ سائز، تھیم اور آخری پڑھے گئے حصے کی معلومات صرف آپ کے اپنے فون میں محفوظ رہتی ہیں؛ ایپ کا ڈیٹا صاف کرنے پر یہ ختم ہو سکتی ہیں۔</p>
             <p>شیئر کرنے پر منتخب کلام صرف آپ کی چنی ہوئی ایپ کو بھیجا جاتا ہے، جس کی پرائیویسی اسی ایپ کے تابع ہوتی ہے۔</p>
-            <p><strong>تیار کنندہ:</strong> نعمان سندھی<br><strong>رابطہ:</strong> <span dir="ltr">qarinoman512@gmail.com</span></p>
+            <div class="meta-box">
+              <div class="meta-row"><span>تیار کنندہ</span><strong>نعمان سندھی</strong></div>
+              <div class="meta-row"><span>رابطہ ای میل</span><strong>qarinoman512@gmail.com</strong></div>
+            </div>
           </div>
         `;
       }
