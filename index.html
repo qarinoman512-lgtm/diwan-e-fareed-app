@@ -1016,13 +1016,16 @@
       showToast("کلام کاپی ہو گیا — فیس بک میں پیسٹ کریں");
       window.open("https://www.facebook.com/", "_blank");
     };
-    document.getElementById("share-tg").onclick = async () => {
+        document.getElementById("share-tg").onclick = async () => {
       await copyTextSilent(state.shareText);
       showToast("کلام کاپی ہو گیا — ٹیلیگرام میں پیسٹ کریں");
-      window.location.href = "tg://msg_url?text=" + encodeURIComponent(state.shareText);
+      const iframe = document.createElement("iframe");
+      iframe.style.display = "none";
+      iframe.src = "tg://msg_url?text=" + encodeURIComponent(state.shareText);
+      document.body.appendChild(iframe);
       setTimeout(() => {
-        if (!document.hidden) window.open("https://t.me/", "_blank");
-      }, 900);
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+      }, 1500);
     };
     document.getElementById("share-x").onclick = () => window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(state.shareText), "_blank");
     document.getElementById("share-sms").onclick = () => { window.location.href = "sms:?body=" + encodeURIComponent(state.shareText); };
