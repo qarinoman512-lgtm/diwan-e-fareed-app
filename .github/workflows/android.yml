@@ -37,16 +37,29 @@ jobs:
 
           
           npx cap add android
-      - name: Generate Android icons
+      - name: Generate Android icons & splash
         run: |
           mkdir -p assets
           cp diwan-icon-512.png assets/icon.png
-          npx @capacitor/assets generate --iconBackgroundColor '#1b7a3d' --iconBackgroundColorDark '#0e1410' --android
+          cp diwan-icon-512.png assets/splash.png
+          npx @capacitor/assets generate \
+            --iconBackgroundColor '#1b7a3d' \
+            --iconBackgroundColorDark '#0e1410' \
+            --splashBackgroundColor '#0e1410' \
+            --splashBackgroundColorDark '#0e1410' \
+            --android
+
+      - name: Set Android app name
+        run: |
+          if [ -f android/app/src/main/res/values/strings.xml ]; then
+            sed -i 's/<string name="app_name">.*<\/string>/<string name="app_name">Diwan e Fareed<\/string>/' android/app/src/main/res/values/strings.xml
+          fi
 
       - name: Build Debug APK
         run: |
           cd android
           ./gradlew assembleDebug
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
