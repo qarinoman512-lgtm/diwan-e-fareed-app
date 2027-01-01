@@ -898,8 +898,13 @@ let ITEMS = [];
         const kafiCount = ITEMS.filter(x => x.category === "کافیاں").length;
         const dohraCount = ITEMS.filter(x => x.category === "دوہڑے").length;
         const list = ITEMS.filter(x => x.category === state.activeCategory);
-        const lastItem = ITEMS.find(x => x.id === state.currentId) || ITEMS[0];
-        const lastLine = lastItem.lines[state.partIndex * 2] || lastItem.lines[0] || "";
+        const lastItem = ITEMS.find(x => x.id === state.currentId) || ITEMS[0] || null;
+const partIdx = Number(state.partIndex) || 0;
+const lastLine = (lastItem && Array.isArray(lastItem.lines) && lastItem.lines[partIdx * 2])
+  ? lastItem.lines[partIdx * 2]
+  : "";
+
+        
         const daily = getDailyVerse();
 
         app.innerHTML = `
