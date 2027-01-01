@@ -1068,7 +1068,8 @@ async function loadKafiyan() {
       }
       applyTheme();
       applyFont();
-      render(true);
+      render(true);  loadKafiyan();
+      
       setTimeout(() => {
         const splash = document.getElementById("diwan-splash");
         if (!splash) return;
