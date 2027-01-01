@@ -782,11 +782,11 @@
     }
 
     function renderReader(app) {
-  const item = ITEMS.find(x => x.id === state.currentId) || ITEMS[0];
+  const item = ITEMS.find(x => String(x.id) === String(state.currentId)) || ITEMS[0];
   const currentLines = Array.isArray(item.lines) ? item.lines : [];
   const isFav = state.favorites.includes(item.id);
-document.documentElement.style.setProperty("--font-scale", state.fontScale);
-      
+  const safeScale = Math.min(1.35, Math.max(0.85, Number(state.fontScale) || 1));
+  document.documentElement.style.setProperty("--font-scale", safeScale);
   app.innerHTML = `
     <div class="reader-top-row">
       <button class="back-link" id="back-home">← واپس</button>
