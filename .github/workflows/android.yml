@@ -37,6 +37,7 @@ jobs:
 
           
           npx cap add android
+          npx cap sync android
       - name: Generate Android icons & splash
         run: |
           mkdir -p assets
