@@ -526,26 +526,43 @@
   </nav>
 
   <script>
-    const REMOTE_KAFIYAN_URL =
-  "https://raw.githubusercontent.com/qarinoman512-lgtm/diwan-e-fareed-app/refs/heads/main/data/kafiyan.json";
+      const LOCAL_KAFIYAN_URL = "./data/kafiyan.json";
+  const REMOTE_KAFIYAN_URL = "";
+  let ITEMS = [];
 
-let ITEMS = [];
+  async function loadKafiyan() {
+    try {
+      const localRes = await fetch(LOCAL_KAFIYAN_URL);
+      if (localRes.ok) {
+        const localData = await localRes.json();
+        if (Array.isArray(localData) && localData.length) {
+          ITEMS = localData;
+          if (typeof render === "function") render(true);
+        }
+      }
+    } catch (e) {}
 
-    async function loadKafiyan() {
-  try {
-    const res = await fetch(REMOTE_KAFIYAN_URL + "?t=" + Date.now(), {
-      cache: "no-store"
-    });
-    if (!res.ok) throw new Error("Network error");
-    const data = await res.json();
-    if (Array.isArray(data) && data.length > 0) {
-      ITEMS = data;
-      if (typeof render === "function") render(false);
+    if (!REMOTE_KAFIYAN_URL) {
+      if (typeof render === "function") render(true);
+      return;
     }
-  } catch (e) {
-    if (typeof render === "function") render(false);
+
+    try {
+      const res = await fetch(REMOTE_KAFIYAN_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("Network error");
+      const data = await res.json();
+      if (Array.isArray(data) && data.length) {
+        ITEMS = data;
+        if (typeof render === "function") render(true);
+      }
+    } catch (e) {
+      if (typeof render === "function") render(true);
+    }
   }
-}
+
+    
+      
+
 
 
 
