@@ -780,7 +780,8 @@
   const item = ITEMS.find(x => x.id === state.currentId) || ITEMS[0];
   const currentLines = Array.isArray(item.lines) ? item.lines : [];
   const isFav = state.favorites.includes(item.id);
-
+document.documentElement.style.setProperty("--font-scale", state.fontScale);
+      
   app.innerHTML = `
     <div class="reader-top-row">
       <button class="back-link" id="back-home">← واپس</button>
@@ -794,7 +795,11 @@
     </div>
     <div class="card-label">${escapeHtml(item.title || "")}</div>
     <div class="couplet-box">
-      ${currentLines.map(l => `<div class="couplet">${escapeHtml(l)}</div>`).join("")}
+      ${currentLines.map((l, idx) => {
+  const extraGap = (idx % 2 === 1 && idx < currentLines.length - 1) ? " couplet-gap" : "";
+  return `<div class="couplet-line${extraGap}">${escapeHtml(l)}</div>`;
+}).join("")}
+
     </div>
   `;
 
