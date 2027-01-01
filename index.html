@@ -276,17 +276,27 @@
   background: var(--surface);
   border: 1.5px solid var(--accent-soft);
   border-radius: 20px;
-  padding: 20px 16px;
+  padding: 18px 10px !important;
   text-align: center;
   margin-bottom: 12px;
   max-height: none;
   overflow: visible;
+    }
+.couplet-line {
+  font-size: calc(17px * var(--font-scale, 1)) !important;
+  line-height: 1.95 !important;
+  margin-bottom: 8px !important;
+  white-space: nowrap !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
 }
 
-.couplet-line {
-  font-size: calc(20px * var(--font-scale, 1)) !important;
-  line-height: 2.15 !important;
-  margin-bottom: 14px !important;
+.couplet-line::-webkit-scrollbar {
+  display: none;
+}
+
+.couplet-line.couplet-gap {
+  margin-bottom: 28px !important;
 }
     .part-meta { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 14px; }
 
