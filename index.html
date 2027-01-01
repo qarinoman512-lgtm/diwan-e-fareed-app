@@ -531,7 +531,7 @@
 
 let ITEMS = [];
 
-async function loadKafiyan() {
+    async function loadKafiyan() {
   try {
     const res = await fetch(REMOTE_KAFIYAN_URL + "?t=" + Date.now(), {
       cache: "no-store"
@@ -541,12 +541,12 @@ async function loadKafiyan() {
     if (Array.isArray(data) && data.length > 0) {
       ITEMS = data;
       if (typeof render === "function") render(false);
-      return;
     }
-  } catch (e) {}
-  ITEMS = [];
-  if (typeof render === "function") render(false);
+  } catch (e) {
+    if (typeof render === "function") render(false);
+  }
 }
+
 
 
     const state = {
