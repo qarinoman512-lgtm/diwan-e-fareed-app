@@ -1066,23 +1066,33 @@ const lastLine = (lastItem && Array.isArray(lastItem.lines) && lastItem.lines[pa
     document.getElementById("share-email").onclick = () => { window.location.href = "mailto:?subject=" + encodeURIComponent(state.shareTitle) + "&body=" + encodeURIComponent(state.shareText); };
 
     window.addEventListener("DOMContentLoaded", () => {
-      if (!state.historyPushed) {
-        history.replaceState({ app: true }, "", window.location.pathname + window.location.search);
-        history.pushState({ appGuard: true }, "", window.location.pathname + window.location.search);
-        state.historyPushed = true;
-      }
-      applyTheme();
-      applyFont();
-      render(true);  
-      loadKafiyan();
-      setTimeout(() => {
-        const splash = document.getElementById("diwan-splash");
-        if (!splash) return;
-        splash.style.opacity = "0";
-        splash.style.visibility = "hidden";
-        setTimeout(() => { splash.style.display = "none"; splash.remove(); }, 200);
-      }, 250);
-    });
+  try {
+    if (!state.historyParsed && !state.historyPushed) {
+      history.replaceState({ app: true }, "", window.location.pathname);
+      history.pushState({ appGuard: true }, "", window.location.pathname);
+      state.historyPushed = true;
+    }
+  } catch (e) {}
+
+  try { applyTheme(); } catch (e) {}
+  try { applyFont(); } catch (e) {}
+  try { render(true); } catch (e) {}
+  try { loadKafiyan(); } catch (e) {}
+
+  const hideSplash = () => {
+    const splash = document.getElementById("diwan-splash");
+    if (!splash) return;
+    splash.style.opacity = "0";
+    splash.style.visibility = "hidden";
+    setTimeout(() => {
+      splash.style.display = "none";
+      if (splash.parentNode) splash.remove();
+    }, 250);
+  };
+
+  setTimeout(hideSplash, 1200);
+});
+
   </script>
 </body>
 </html>
